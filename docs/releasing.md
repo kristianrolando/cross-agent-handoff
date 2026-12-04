@@ -3,10 +3,10 @@
 ## Publication status
 
 Public repository: [kristianrolando/cross-agent-handoff](https://github.com/kristianrolando/cross-agent-handoff).
-Latest release: [v0.3.1](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.1) ([notes](releases/v0.3.1.md)), annotated tag pushed by the agent at the maintainer's request on verified source commit `df8037aec5ef1c7d4c669177a1df5d4fe40e987b`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45749303535) succeeded.
-Previous release: [v0.3.0](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.0) ([notes](releases/v0.3.0.md)), source commit `edcefa5e17739e5271eb5824255028dace38a52a`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45714596537) succeeded.
-Earlier release: [v0.2.3](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.2.3) ([notes](releases/v0.2.3.md)), source commit `ea9f59c991e92112fbec2c062911dfc6ff8543f3`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45711238994) succeeded.
-Earlier release: [v0.2.2](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.2.2) ([notes](releases/v0.2.2.md)), source commit `9333c35660fc1c80233f7d71dc3a40d214d94a1a`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45705163155) succeeded.
+Latest release: [v0.3.1](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.1) ([notes](releases/v0.3.1.md)), annotated tag pushed by the agent at the maintainer's request on verified source commit `d9417343bf8bf7f6c4c445d33b3949d78caa5660`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45749303535) succeeded.
+Previous release: [v0.3.0](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.0) ([notes](releases/v0.3.0.md)), source commit `af5c52f7a2b58a89fabd55698f8076cef5806f71`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45714596537) succeeded.
+Earlier release: [v0.2.3](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.2.3) ([notes](releases/v0.2.3.md)), source commit `c7737aa2cca50457cacca3b48372ec340d5ee99a`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45711238994) succeeded.
+Earlier release: [v0.2.2](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.2.2) ([notes](releases/v0.2.2.md)), source commit `521d566cf8d498ed4a656bf32f4c1ff46642f765`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45705163155) succeeded.
 Earlier release: [v0.2.1](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.2.1) ([notes](releases/v0.2.1.md)), source commit `cca01823992a350319490923ff806b243dad3e10`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/42661782630) succeeded.
 Earlier release: [v0.2.0](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.2.0) ([notes](releases/v0.2.0.md)), source commit `3e5f3805441edb4ee17b170f8afe48e04cd92da7`; [publish run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/42439322328) succeeded.
 Earlier release: [v0.1.1](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.1.1) ([notes](releases/v0.1.1.md)), tag pushed by the maintainer on verified source commit `5eb5279d461807582158474aead506692d5c8348`.
@@ -15,6 +15,8 @@ Published initial release: [v0.1.0](https://github.com/kristianrolando/cross-age
 All four release-source CI jobs and the release workflow succeeded; the public Skills CLI discovered and copied the complete skill to both host directories in a disposable project. See docs/validation.md for actual run links and limits. Contributor support is shared through AGENTS.md, CLAUDE.md, CONTRIBUTING.md and HANDOFF.md.
 
 Keep a release frozen at its verified source commit. Closing handoff/evidence updates may follow on main without moving that tag. Never force-move an existing public tag.
+
+Repository re-created (2026-12-04): as a one-time exception to that rule, v0.2.2 to v0.3.1 point to rewritten commits; v0.1.0 to v0.2.1 are unchanged. Pull request numbers and Actions run links in earlier records refer to the former repository and no longer resolve.
 
 ## v0.2.0 release checklist
 

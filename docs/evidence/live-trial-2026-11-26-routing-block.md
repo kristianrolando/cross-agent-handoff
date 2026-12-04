@@ -9,7 +9,7 @@ this run; nothing is inferred beyond what is marked.
 | --- | --- |
 | OS | macOS (Darwin 27.0.0) |
 | Host | Claude Code 2.1.319, headless (`claude -p`), model `claude-sonnet-5-5`, 6 fresh sessions run in parallel |
-| Skill | Not installed in the fixtures. Arms differ only in the routing block of `AGENTS.md` (old 94 words from tag `v0.2.1`, new 128 words from `bcb6d86`) |
+| Skill | Not installed in the fixtures. Arms differ only in the routing block of `AGENTS.md` (old 94 words from tag `v0.2.1`, new 128 words from `9ec550a`) |
 | Hooks | None |
 
 Deviation from the kit: the user-level plugin copy of this skill is installed on this machine, so

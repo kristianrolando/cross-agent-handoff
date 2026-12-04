@@ -274,18 +274,18 @@ Audit: a read-only audit of v0.2.1 against four real projects is recorded in
 read-only rule. Its measurements came from copies and mock projects; its token figures are
 estimates.
 
-Hosted: PR #12 passed all 12 Package checks jobs on head `423fec4` and was merged as `a395f52`. Its
+Hosted: PR #12 passed all 12 Package checks jobs on head `3f0dd15` and was merged as `1d63b79`. Its
 first run failed on the four Windows jobs because the new code-page test wrote its fixture with
 cp1252; the test now writes UTF-8 and the product code was unchanged. Not covered: a Windows host
 session, live host sessions with the new routing text, and any change in agent behavior.
 
 ## Release v0.2.2 evidence (2026-11-26)
 
-- PR #12 (fixes) was merged as `a395f52`; PR #13 (release preparation, docs only) as `9333c35`.
+- PR #12 (fixes) was merged as `1d63b79`; PR #13 (release preparation, docs only) as `521d566`.
   PR #13's pull-request run [45704300518](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45704300518)
   passed all six jobs. Its twin push run was still queued on macOS when the PR was merged, so the
-  merge relied on the pull-request run for the identical commit `11d938d`.
-- Annotated tag `v0.2.2` (object `b4b9244`) targets `9333c35`. The maintainer asked for the release;
+  merge relied on the pull-request run for the identical commit `9909dd5`.
+- Annotated tag `v0.2.2` (object `bd4cdf7`) targets `521d566`. The maintainer asked for the release;
   the agent pushed the tag. Package checks on the tag, [run 45705163151](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45705163151), and on main, [run 45705151065](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45705151065), succeeded.
 - [Publish release run 45705163155](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45705163155): checks and publish succeeded.
 - [Release v0.2.2](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.2.2) is Latest, not a draft or prerelease, published 2026-11-25T21:32:06Z (2026-11-26 in UTC+7). Its body matches docs/releases/v0.2.2.md apart from a trailing newline.
@@ -303,7 +303,7 @@ backtick, reporting of entries written for such paths by an older version, upgra
 the warnings in the `save` result.
 
 Hosted: PR #16 passed all 12 Package checks jobs (the pull-request and push runs, on Ubuntu,
-macOS and Windows with Python 3.9 and 3.14) on head `15923d2` and was merged as `7fe0ffe`.
+macOS and Windows with Python 3.9 and 3.14) on head `f1912ae` and was merged as `5662150`.
 
 Not covered: a Windows host session (the PowerShell rewrite of `${CLAUDE_PROJECT_DIR}` follows
 Claude Code's documentation) and any live host session. Source of the fixes: the read-only audit in
@@ -311,10 +311,10 @@ Claude Code's documentation) and any live host session. Source of the fixes: the
 
 ## Release v0.2.3 evidence (2026-11-26)
 
-- PR #16 (fixes) was merged as `7fe0ffe` and PR #17 (release preparation, docs only) as `ea9f59c`.
+- PR #16 (fixes) was merged as `5662150` and PR #17 (release preparation, docs only) as `c7737aa`.
   Both passed all 12 Package checks jobs (pull-request and push runs); the Package checks run on
   `main` for the merge commit, [45711039866](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45711039866), also succeeded.
-- Annotated tag `v0.2.3` (object `350e54d`) targets `ea9f59c`. The maintainer asked for the release;
+- Annotated tag `v0.2.3` (object `77fd494`) targets `c7737aa`. The maintainer asked for the release;
   the agent pushed the tag. Package checks on the tag, [run 45711238899](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45711238899), succeeded.
 - [Publish release run 45711238994](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45711238994): checks and publish succeeded.
 - [Release v0.2.3](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.2.3) is Latest, not a draft or prerelease, published 2026-11-25T22:12:58Z (2026-11-26 in UTC+7). Its body matches docs/releases/v0.2.3.md apart from a trailing newline.
@@ -331,7 +331,7 @@ printed one line on the compacted variants.
 
 Live trial (second pass): [live-trial-2026-11-26-routing-block-v2.md](evidence/live-trial-2026-11-26-routing-block-v2.md).
 Hosted: PR #19 passed all 12 Package checks jobs (pull-request and push runs, Ubuntu, macOS and Windows,
-Python 3.9 and 3.14) on head `d889363` and was merged as `8b716a5`.
+Python 3.9 and 3.14) on head `389883a` and was merged as `7094708`.
 
 Not covered: a second host (the Antigravity CLI auto-denied shell commands in headless mode and its allow-rule
 syntax was not found), Windows host sessions, real projects, and any proof that the same effect holds with
@@ -339,10 +339,10 @@ the skill installed.
 
 ## Release v0.3.0 evidence (2026-11-26)
 
-- PR #19 (changes) was merged as `8b716a5` and PR #20 (release preparation, docs only) as `edcefa5`;
+- PR #19 (changes) was merged as `7094708` and PR #20 (release preparation, docs only) as `af5c52f`;
   both passed all 12 Package checks jobs. The Package checks run on `main` for the merge commit,
   [45714543377](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45714543377), also succeeded.
-- Annotated tag `v0.3.0` (object `e21477e`) targets `edcefa5`. The maintainer asked for the release;
+- Annotated tag `v0.3.0` (object `9968abe`) targets `af5c52f`. The maintainer asked for the release;
   the agent pushed the tag. Package checks on the tag, [run 45714596600](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45714596600), succeeded.
 - [Publish release run 45714596537](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45714596537): checks and publish succeeded.
 - [Release v0.3.0](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.0) is Latest, not a draft or prerelease, published 2026-11-25T22:36:20Z (2026-11-26 in UTC+7). Its body matches docs/releases/v0.3.0.md apart from a trailing newline.
@@ -359,16 +359,16 @@ were lost with the session's scratch folder, so the fixes were rewritten from th
 audit's measurement of 1.10 GB resident memory for a 1 GB file was not repeated.
 
 Hosted: PR #22 passed all 12 Package checks jobs (pull-request and push runs, Ubuntu, macOS and Windows,
-Python 3.9 and 3.14) on head `f371479` and was merged as `97246d8`.
+Python 3.9 and 3.14) on head `456ba7c` and was merged as `6b5fc70`.
 
 Not covered: Windows host sessions.
 
 ## Release v0.3.1 evidence (2026-11-26)
 
-- PR #22 (fixes) was merged as `97246d8` and PR #24 (release preparation, docs only) as `df8037a`;
+- PR #22 (fixes) was merged as `6b5fc70` and PR #24 (release preparation, docs only) as `d941734`;
   both passed all 12 Package checks jobs. The Package checks run on `main` for the merge commit,
   [45749264545](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45749264545), also succeeded.
-- Annotated tag `v0.3.1` (object `6664582`) targets `df8037a`. The maintainer asked for the release;
+- Annotated tag `v0.3.1` (object `71997e8`) targets `d941734`. The maintainer asked for the release;
   the agent pushed the tag. Package checks on the tag, [run 45749303541](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45749303541), succeeded.
 - [Publish release run 45749303535](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/45749303535): checks and publish succeeded.
 - [Release v0.3.1](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.1) is Latest, not a draft or prerelease, published 2026-11-26T03:30:27Z (10:30 in UTC+7). Its body matches docs/releases/v0.3.1.md apart from a trailing newline.
