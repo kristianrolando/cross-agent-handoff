@@ -384,5 +384,10 @@ ran the old pointer against the import, 8 runs each, on Claude Code 2.1.319 with
 `claude-sonnet-5-5` in the synthetic fixture. Every agent under the pointer opened `AGENTS.md`
 first. The arms did not differ on size (8/8 and 8/8) or planted facts (8/8 and 8/8); the clock
 check differed by one run (8/8 and 7/8), inconclusive by the reading rule. Not covered: the new pointer text, other hosts, real projects and compaction.
+A PR review then pointed out that a new root `CLAUDE.md` drops nested `AGENTS.md` files. Checked
+on Claude Code 2.1.319 with `haiku`, one run per layout, reading a file in the subfolder: with no
+`CLAUDE.md` the model reported the root and nested markers; with only a root import, the root
+marker; with a `CLAUDE.md` import beside both files, both again. The `.claude/AGENTS.md` and
+parent-directory cases follow the official page and were not run.
 Hosted checks: run on [PR #26](https://github.com/kristianrolando/cross-agent-handoff/pull/26);
 their results are not recorded here yet.

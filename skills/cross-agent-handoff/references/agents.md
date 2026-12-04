@@ -113,7 +113,9 @@ Claude Code (v2.1.277 or later) reads `AGENTS.md` only when no `CLAUDE.md` or `C
 applies, and earlier versions or some sessions read `CLAUDE.md` only. For Claude Code, the
 default is therefore an `@AGENTS.md` line in the project-root `CLAUDE.md`, added without
 changing its other lines, or a new `CLAUDE.md` holding only that line ([setup](setup.md#existing-project)).
-The import never loads `AGENTS.md` twice. Claude Code's **Project instructions** setting
+Creating a first `CLAUDE.md` stops the default reading of other
+`AGENTS.md` files, such as nested ones; follow setup before creating it. The import never loads
+`AGENTS.md` twice. Claude Code's **Project instructions** setting
 (`/config`, value `claude-md-and-agents-md`) also reads both files, but it is a user setting:
 mention it, never change it. Gemini CLI loads only `GEMINI.md` unless `context.fileName`
 includes `AGENTS.md`, so prefer a pointer in `GEMINI.md` over changing settings. Keep the

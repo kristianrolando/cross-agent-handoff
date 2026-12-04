@@ -86,6 +86,9 @@ class PackageTests(unittest.TestCase):
         self.assertIn('claude-md-and-agents-md', setup)
         self.assertIn('never change it', setup)
         self.assertIn('`@AGENTS.md` line to the project-root `CLAUDE.md`', (SKILL / 'SKILL.md').read_text())
+        # A first CLAUDE.md ends the default reading of other AGENTS.md files; keep them loading.
+        self.assertIn('Beside each subfolder `AGENTS.md` that has no `CLAUDE.md`', setup)
+        self.assertIn('@.claude/AGENTS.md', setup)
         # Hosts that need a pointer get the two rules the v0.3.0 trial measured, kept short.
         guide = (SKILL / 'references/agents.md').read_text()
         pointer = re.search(r'```text\n(Read AGENTS\.md and HANDOFF\.md[^\n]*)\n```', guide)

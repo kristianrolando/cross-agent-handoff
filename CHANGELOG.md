@@ -12,6 +12,10 @@ Changed (guidance):
   that already had a `CLAUDE.md` the routing block was not loaded unless the agent followed a
   pointer. The Project instructions setting `claude-md-and-agents-md` is mentioned as
   information only; the skill never changes it.
+- Before creating a project's first `CLAUDE.md`, setup now keeps the other `AGENTS.md` files
+  loading: a `CLAUDE.md` with `@AGENTS.md` beside each subfolder one, an extra import for
+  `.claude/AGENTS.md`, and no new `CLAUDE.md` when one above the project root applies. Without
+  this, a root import alone dropped a nested `AGENTS.md` (observed on Claude Code 2.1.319).
 - The pointer for hosts that do not load `AGENTS.md` (for example `GEMINI.md`) now carries the
   two rules the v0.3.0 trial measured: paste `date -Iseconds` into updated_at, and compact a
   checkpoint over 1,200 words in the same save. The new pointer text itself is not trial-tested.
