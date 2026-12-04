@@ -21,7 +21,9 @@ Two arms, identical except for the block in `AGENTS.md`:
 
 The skill itself is **not installed** in the trial projects. That isolates the block, which is
 what the audit found agents actually load. Claude Code reaches `AGENTS.md` through a `CLAUDE.md`
-containing `@AGENTS.md`, which the fixture creates.
+containing `@AGENTS.md`, which the fixture creates. Set `CLAUDE_MD=pointer` when building a
+fixture to write the v0.3.1 host-guide pointer instead, so `AGENTS.md` is not loaded at start
+([2026-12-04 trial](live-trial-2026-12-04-claude-md.md)).
 
 ## What is checked
 
