@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-04T18:11:24+07:00
+- updated_at: 2026-12-04T18:11:47+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -45,7 +45,7 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,593 of the tested 1,600 words
 
 ## Evidence
 - 2026-12-04 pre-push review: no local path, user name, personal email, token or unrelated process line found in the branch's added lines, commit messages, transcripts or scores. Two added lines naming a private project were rewritten with a neutral label before the first push (maintainer's choice); older text on main that names projects is a separate task. Guidance matched the official memory page; trial numbers matched scores.tsv; four wording errors fixed in 8d6399b. `claude plugin validate .` passed with warnings (no icon, untracked .DS_Store files).
-- 2026-12-04 on `fix/claude-md-import-routing`: 104 tests OK (macOS, Python 3.15.2); `git diff --check` clean; hosted checks not run (no push). Trial: Claude Code 2.1.319, `claude-sonnet-5-5`, default instruction setting; pointer 8/8 size, 8/8 clock, 8/8 facts; import 8/8, 7/8, 8/8. Not covered: new pointer text, other hosts, real projects, compaction.
+- 2026-12-04 on `fix/claude-md-import-routing`: 104 tests OK (macOS, Python 3.15.2); `git diff --check` clean; hosted checks run on PR #26, result not yet recorded. Trial: Claude Code 2.1.319, `claude-sonnet-5-5`, default instruction setting; pointer 8/8 size, 8/8 clock, 8/8 facts; import 8/8, 7/8, 8/8. Not covered: new pointer text, other hosts, real projects, compaction.
 - 82 tests OK on `feat/token-budget` (macOS, Python 3.9.6); `git diff --check` clean;
   `claude plugin validate .` passed with pre-existing warnings (root CLAUDE.md, no icon,
   system files).
