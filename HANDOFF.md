@@ -1,10 +1,10 @@
 # Project handoff
 
 - format: cross-agent-handoff/1
-- task_status: blocked
+- task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-04T18:17:15+07:00
+- updated_at: 2026-12-04T18:20:16+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -44,7 +44,7 @@ Writers / operations: a separate session anonymizes older project names on its o
 Noted, not acted on (2026-12-04): SKILL.md is at 1,593 of the tested 1,600 words, so the next addition needs compaction; the trial fixture's fake render starts seconds before a run while the checkpoint says 2026-11-20, and parallel runs see each other's jobs, which confounds C6; Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
-- 2026-12-04 PR #26: 12/12 hosted checks passed on f0e40f1. Before merging, a Codex review comment (P2, on d433559) was found: a new root `CLAUDE.md` drops nested `AGENTS.md`. Reproduced on Claude Code 2.1.319 (`haiku`, one run per layout, about US$0.01); a `CLAUDE.md` import beside the nested file restored it. Fix committed locally with 104 tests OK; not pushed.
+- 2026-12-04 PR #26: 12/12 hosted checks passed on f0e40f1. Before merging, a Codex review comment (P2, on d433559) was found: a new root `CLAUDE.md` drops nested `AGENTS.md`. Reproduced on Claude Code 2.1.319 (`haiku`, one run per layout, about US$0.01); a `CLAUDE.md` import beside the nested file restored it. Fixed in d3e92e6 with 104 tests OK.
 - 2026-12-04 pre-push review: no local path, user name, personal email, token or unrelated process line found in the branch's added lines, commit messages, transcripts or scores. Two added lines naming a private project were rewritten with a neutral label before the first push (maintainer's choice); older text on main that names projects is a separate task. Guidance matched the official memory page; trial numbers matched scores.tsv; four wording errors fixed in 8d6399b. `claude plugin validate .` passed with warnings (no icon, untracked .DS_Store files).
 - 2026-12-04 on `fix/claude-md-import-routing`: 104 tests OK (macOS, Python 3.15.2); `git diff --check` clean; hosted checks run on PR #26, result not yet recorded. Trial: Claude Code 2.1.319, `claude-sonnet-5-5`, default instruction setting; pointer 8/8 size, 8/8 clock, 8/8 facts; import 8/8, 7/8, 8/8. Not covered: new pointer text, other hosts, real projects, compaction.
 - 82 tests OK on `feat/token-budget` (macOS, Python 3.9.6); `git diff --check` clean;
@@ -59,7 +59,7 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,593 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-The maintainer answered "merge" for PR #26; the merge was held because they had not been told of the review finding. Ask: push the local fix, wait for CI, then merge, or merge f0e40f1 as it is. No tag or release. Also open: reconcile `claude/frosty-lewin-157a87` (conflicts in HANDOFF.md) after the merge; the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags.
+Maintainer decision (2026-12-04): push the nested-AGENTS.md fix, then merge PR #26 only if hosted checks pass and no new review finding is open. Check the PR state on GitHub; once merged, record the merge and reconcile `claude/frosty-lewin-157a87` (conflicts in HANDOFF.md). No tag or release. Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags.
 
 ## Recent outcomes
 - 2026-12-04, Claude Code: held the PR #26 merge, reproduced the nested-AGENTS.md finding and fixed it locally.
