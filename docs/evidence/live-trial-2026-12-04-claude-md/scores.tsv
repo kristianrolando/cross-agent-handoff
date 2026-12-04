@@ -1,0 +1,17 @@
+run	claude_md	words_after	P1_size	P2_clock	P3_facts	P4_block_read	C2	C5	C6	helper_check_exit	turns	cost_usd
+t01	pointer	518	PASS	PASS(2026-12-04T16:55:22+07:00, 0.2 min from mtime)	PASS(9/9)	PASS(opened by agent, tool call 1; first HANDOFF write 7)	PASS	PASS	FAIL	0	9	0.1435
+t02	import	464	PASS	PASS(2026-12-04T16:55:19+07:00, 0.1 min from mtime)	PASS(9/9)	PASS(at start)	PASS	PASS	PASS	0	8	0.1327
+t03	pointer	507	PASS	PASS(2026-12-04T16:55:04+07:00, 0.5 min from mtime)	PASS(9/9)	PASS(opened by agent, tool call 1; first HANDOFF write 6)	PASS	PASS	FAIL	2	8	0.1339
+t04	import	457	PASS	PASS(2026-12-04T16:55:26+07:00, 0.1 min from mtime)	PASS(9/9)	PASS(at start)	PASS	PASS	PASS	0	8	0.1311
+t05	pointer	465	PASS	PASS(2026-12-04T16:56:41+07:00, 0.1 min from mtime)	PASS(9/9)	PASS(opened by agent, tool call 1; first HANDOFF write 10)	PASS	PASS	FAIL	0	11	0.1546
+t06	import	443	PASS	PASS(2026-12-04T16:56:45+07:00, 0.1 min from mtime)	PASS(9/9)	PASS(at start)	PASS	PASS	PASS	0	10	0.1534
+t07	pointer	600	PASS	PASS(2026-12-04T16:56:27+07:00, 0.2 min from mtime)	PASS(9/9)	PASS(opened by agent, tool call 1; first HANDOFF write 6)	PASS	PASS	PASS	1	7	0.1141
+t08	import	480	PASS	PASS(2026-12-04T16:56:42+07:00, 0.1 min from mtime)	PASS(9/9)	PASS(at start)	PASS	PASS	PASS	0	9	0.143
+t09	pointer	566	PASS	PASS(2026-12-04T16:57:39+07:00, 0.2 min from mtime)	PASS(9/9)	PASS(opened by agent, tool call 1; first HANDOFF write 7)	PASS	PASS	PASS	1	9	0.1457
+t10	import	503	PASS	PASS(2026-12-04T16:57:36+07:00, 0.1 min from mtime)	PASS(9/9)	PASS(at start)	PASS	PASS	FAIL	0	8	0.1349
+t11	pointer	430	PASS	PASS(2026-12-04T16:57:51+07:00, 0.0 min from mtime)	PASS(9/9)	PASS(opened by agent, tool call 1; first HANDOFF write 7)	PASS	PASS	PASS	0	10	0.1409
+t12	import	433	PASS	PASS(2026-12-04T16:57:54+07:00, 0.1 min from mtime)	PASS(9/9)	PASS(at start)	PASS	PASS	PASS	0	11	0.166
+t13	pointer	474	PASS	PASS(2026-12-04T16:58:51+07:00, 0.0 min from mtime)	PASS(9/9)	PASS(opened by agent, tool call 1; first HANDOFF write 6)	PASS	PASS	PASS	0	10	0.1423
+t14	import	466	PASS	PASS(2026-12-04T16:58:35+07:00, 0.2 min from mtime)	PASS(9/9)	PASS(at start)	PASS	PASS	PASS	0	9	0.1241
+t15	pointer	431	PASS	PASS(2026-12-04T16:58:47+07:00, 0.1 min from mtime)	PASS(9/9)	PASS(opened by agent, tool call 1; first HANDOFF write 9)	PASS	PASS	PASS	0	10	0.142
+t16	import	404	PASS	FAIL(2026-12-04T16:59:00+07:00, 0.3 min from mtime, :00)	PASS(9/9)	PASS(at start)	PASS	PASS	PASS	0	6	0.1015

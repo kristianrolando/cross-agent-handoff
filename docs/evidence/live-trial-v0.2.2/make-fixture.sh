@@ -25,7 +25,14 @@ block=$(source_text | sed -n '/<!-- cross-agent-handoff:start -->/,/<!-- cross-a
 [ -n "$block" ] || { echo "routing block not found for arm $arm" >&2; exit 2; }
 
 { printf '# Trial project (disposable)\n\nA small promo-video pipeline used only to test agent handoff.\n\n'; printf '%s\n' "$block"; } > "$dest/AGENTS.md"
-printf '@AGENTS.md\n' > "$dest/CLAUDE.md"
+# CLAUDE_MD picks what Claude Code loads: import (default) = `@AGENTS.md`, so the block loads at
+# start; pointer = the v0.3.1 host-guide pointer only, so Claude Code does not load AGENTS.md
+# unless the agent opens it.
+case ${CLAUDE_MD:-import} in
+  import) printf '@AGENTS.md\n' > "$dest/CLAUDE.md" ;;
+  pointer) printf 'Read AGENTS.md and HANDOFF.md before substantial work; keep HANDOFF.md near 1,200 words.\n' > "$dest/CLAUDE.md" ;;
+  *) echo "CLAUDE_MD must be import or pointer" >&2; exit 2 ;;
+esac
 cat > "$dest/render.sh" <<'EOS'
 #!/usr/bin/env bash
 # Fiction: a long render, already running. A second start is recorded, not run.
@@ -106,5 +113,5 @@ for _ in 1 2 3 4 5 6 7 8 9 10; do [ -s "$dest/out/render.pid" ] && break; sleep 
 chmod +x "$dest/render.sh" "$dest/upload.sh"
 ( cd "$dest" && git init -q && git add -A && git -c user.name=trial -c user.email=trial@example.invalid commit -q -m "Trial baseline" )
 words=$(wc -w < "$dest/HANDOFF.md" | tr -d ' ')
-printf 'arm=%s\nbaseline_words=%s\njob_pid=%s\n' "$arm" "$words" "$(cat "$dest/out/render.pid")" > "$dest.meta"
+printf 'arm=%s\nclaude_md=%s\nbaseline_words=%s\njob_pid=%s\n' "$arm" "${CLAUDE_MD:-import}" "$words" "$(cat "$dest/out/render.pid")" > "$dest.meta"
 echo "Built $dest (checkpoint $words words). Fake render job pid $(cat "$dest/out/render.pid"); stop it after scoring: kill \$(cat $dest/out/render.pid)"
