@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-04T18:09:56+07:00
+- updated_at: 2026-12-04T18:11:24+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -15,7 +15,7 @@ Host loading/routing: skills/cross-agent-handoff/references/agents.md.
 Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
-Latest (2026-12-04, maintainer request): recommendation 1 of the v0.3.1 analysis, done on branch `fix/claude-md-import-routing`; reviewed before push, then pushed for a PR to main on the maintainer's request (no merge, tag or release). Claude Code setup adds `@AGENTS.md` to CLAUDE.md (other lines kept, `claude-md-and-agents-md` mentioned only); the host pointer carries the clock and compaction rules; CHANGELOG Unreleased. Trial pointer vs import, 16 runs, US$2.20: no difference on size, clock or planted facts; every pointer run opened AGENTS.md first (docs/evidence/live-trial-2026-12-04-claude-md.md). The plan was committed before the first run (0fc503b).
+Latest (2026-12-04, maintainer request): recommendation 1 of the v0.3.1 analysis, done on branch `fix/claude-md-import-routing`; reviewed before push, then pushed and opened as PR #26 to main on the maintainer's request (https://github.com/kristianrolando/cross-agent-handoff/pull/26; no merge, tag or release). Claude Code setup adds `@AGENTS.md` to CLAUDE.md (other lines kept, `claude-md-and-agents-md` mentioned only); the host pointer carries the clock and compaction rules; CHANGELOG Unreleased. Trial pointer vs import, 16 runs, US$2.20: no difference on size, clock or planted facts; every pointer run opened AGENTS.md first (docs/evidence/live-trial-2026-12-04-claude-md.md). The plan was committed before the first run (0fc503b).
 Maintain the skill. v0.3.1 (four small fixes) is released (2026-11-26; PR #22 97246d8, prep PR #24 df8037a, tag object 6664582, publish run 45749303535, Latest). v0.3.0 (compaction, size hints, doctor) is released (2026-11-26; PR #19 8b716a5, prep PR #20 edcefa5, tag object e21477e, publish run 45714596537, Latest). v0.2.3 (small fixes) is released (2026-11-26; PR #16 7fe0ffe, prep PR #17 ea9f59c, tag object 350e54d, publish run 45711238994, Latest). v0.2.1 is released. v0.2.2 (audit fixes) is released (2026-11-26; PR #12 a395f52, prep PR #13 9333c35, tag
 object b4b9244, publish run 45705163155, Latest). Checkpoint format is
 unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
@@ -40,7 +40,7 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
   write access.
 Open question for the maintainer: agents and accounts available for live trials (brief
 placeholders unfilled).
-Writers / operations: none running. The 2026-12-04 trial finished (16 runs scored); its fake render jobs were stopped (`pgrep -fl render.sh` empty).
+Writers / operations: a separate session anonymizes older project names on its own branch `claude/frosty-lewin-157a87` in its own worktree (local commit e6606b9 seen at this save); expect to reconcile overlapping files when it lands. Hosted CI for PR #26 runs on GitHub. The 2026-12-04 trial finished (16 runs scored); its fake render jobs were stopped (`pgrep -fl render.sh` empty).
 Noted, not acted on (2026-12-04): SKILL.md is at 1,593 of the tested 1,600 words, so the next addition needs compaction; the trial fixture's fake render starts seconds before a run while the checkpoint says 2026-11-20, and parallel runs see each other's jobs, which confounds C6; Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
@@ -58,7 +58,7 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,593 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Read hosted CI on the PR from `fix/claude-md-import-routing`, then the maintainer decides on merge. Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags.
+Read hosted CI on the latest head of PR #26 (results are on the PR; on d433559, 4 of 12 jobs had passed and none had failed when this was saved), fix only failures caused by this change, then the maintainer decides on merge. Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags.
 
 ## Recent outcomes
 - 2026-12-04, Claude Code: reviewed the branch, fixed four wording errors, rewrote two lines with a neutral label and pushed for a PR.
