@@ -109,12 +109,21 @@ Without write access, inspect and report limitations instead of claiming to save
 During initialization, inspect the active host's existing instructions, including relevant
 `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, IDE rules, or Copilot/Cline instruction files.
 Respect their actual scopes and host precedence. Two documented defaults matter most:
-Claude Code reads `AGENTS.md` only when no `CLAUDE.md` or `CLAUDE.local.md` applies, so an
-existing `CLAUDE.md` needs an `@AGENTS.md` import or plain pointer; Gemini CLI loads only
-`GEMINI.md` unless `context.fileName` includes `AGENTS.md`, so prefer a pointer in `GEMINI.md`
-over changing settings. Keep the portable routing block in one
-canonical place, normally `AGENTS.md`. If the host does not load it, add a small instruction
-to the existing supported entrypoint: `Read AGENTS.md and HANDOFF.md before substantial work; keep HANDOFF.md near 1,200 words.`
+Claude Code (v2.1.277 or later) reads `AGENTS.md` only when no `CLAUDE.md` or `CLAUDE.local.md`
+applies, and earlier versions or some sessions read `CLAUDE.md` only. For Claude Code, the
+default is therefore an `@AGENTS.md` line in the project-root `CLAUDE.md`, added without
+changing its other lines, or a new `CLAUDE.md` holding only that line ([setup](setup.md#existing-project)).
+The import never loads `AGENTS.md` twice. Claude Code's **Project instructions** setting
+(`/config`, value `claude-md-and-agents-md`) also reads both files, but it is a user setting:
+mention it, never change it. Gemini CLI loads only `GEMINI.md` unless `context.fileName`
+includes `AGENTS.md`, so prefer a pointer in `GEMINI.md` over changing settings. Keep the
+portable routing block in one canonical place, normally `AGENTS.md`. If the host does not load
+it, add a small instruction to the existing supported entrypoint:
+
+```text
+Read AGENTS.md and HANDOFF.md before substantial work. On each save, run `date -Iseconds` and paste the result into updated_at; if HANDOFF.md is over 1,200 words, compact it in the same save, keeping open items, decisions and failed attempts.
+```
+
 Use actual paths and plain instructions; `@AGENTS.md` imports are not universal syntax.
 Do not generate a full collection of vendor configuration files, duplicate permanent rules,
 or place volatile progress inside host rules. Verify actual loading by checking the agent's

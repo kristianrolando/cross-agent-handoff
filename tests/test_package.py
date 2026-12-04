@@ -79,6 +79,21 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(blocks[0], blocks[1])
         self.assertLess(len(blocks[0][0].split()), 160)
 
+    def test_claude_import_and_pointer_carry_the_measured_rules(self):
+        # Claude Code skips AGENTS.md when a CLAUDE.md applies, so setup must add the import.
+        setup = (SKILL / 'references/setup.md').read_text()
+        self.assertIn('add one line `@AGENTS.md` and keep every other line as it is', setup)
+        self.assertIn('claude-md-and-agents-md', setup)
+        self.assertIn('never change it', setup)
+        self.assertIn('`@AGENTS.md` line to the project-root `CLAUDE.md`', (SKILL / 'SKILL.md').read_text())
+        # Hosts that need a pointer get the two rules the v0.3.0 trial measured, kept short.
+        guide = (SKILL / 'references/agents.md').read_text()
+        pointer = re.search(r'```text\n(Read AGENTS\.md and HANDOFF\.md[^\n]*)\n```', guide)
+        self.assertIsNotNone(pointer)
+        for rule in ('date -Iseconds', 'updated_at', 'over 1,200 words', 'same save'):
+            self.assertIn(rule, pointer[1])
+        self.assertLess(len(pointer[1].split()), 50)
+
     def test_core_reading_size(self):
         self.assertLess(len((SKILL / 'SKILL.md').read_text().split()), 1600)
         self.assertLess(len((SKILL / 'assets/checkpoint.md').read_text().split()), 400)

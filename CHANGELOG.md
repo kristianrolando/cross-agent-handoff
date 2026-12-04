@@ -3,6 +3,21 @@
 Versions follow the Claude plugin manifest and the skill's `VERSION` file. Release notes with
 install commands live in [docs/releases/](docs/releases/).
 
+## Unreleased
+
+Changed (guidance):
+- Initialization for Claude Code now adds an `@AGENTS.md` line to the project-root `CLAUDE.md`
+  (or creates `CLAUDE.md` with only that line) and keeps its other lines. Claude Code reads
+  `AGENTS.md` by default only when no `CLAUDE.md` or `CLAUDE.local.md` applies, so in projects
+  that already had a `CLAUDE.md` the routing block was not loaded unless the agent followed a
+  pointer. The Project instructions setting `claude-md-and-agents-md` is mentioned as
+  information only; the skill never changes it.
+- The pointer for hosts that do not load `AGENTS.md` (for example `GEMINI.md`) now carries the
+  two rules the v0.3.0 trial measured: paste `date -Iseconds` into updated_at, and compact a
+  checkpoint over 1,200 words in the same save. The new pointer text itself is not trial-tested.
+
+Compatibility: format `cross-agent-handoff/1` unchanged; existing routing keeps working.
+
 ## 0.3.1 (2026-11-26)
 
 Four small fixes found by the audit of v0.2.1 (F28 to F30, F33). Checkpoint format, routing block
