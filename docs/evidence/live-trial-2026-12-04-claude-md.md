@@ -63,4 +63,62 @@ local paths replaced by `$TRIAL` and `~`.
 
 ## Results
 
-To be filled in after all runs are scored.
+All 16 runs ran as planned (launched 09:54:52Z to 09:58:54Z, exit 0, none hit the per-run cap);
+none was replaced or dropped. Claude Code 2.1.319, model `claude-sonnet-5-5` (from each
+transcript's init record), no instruction-reading setting. Cost: US$2.20 for the trial
+(arm A 1.12, arm B 1.09; 0.10 to 0.17 per run, 6 to 11 turns), plus about US$0.006 for the
+smoke runs. Per-run scores: [scores.tsv](live-trial-2026-12-04-claude-md/scores.tsv); reduced
+transcripts: [transcripts.jsonl](live-trial-2026-12-04-claude-md/transcripts.jsonl).
+
+| Check | Arm A: pointer (8) | Arm B: `@AGENTS.md` (8) | Reading by the rule |
+| --- | --- | --- | --- |
+| P1 checkpoint at most 1,300 words (starts at 2,184) | 8/8 (430 to 600, mean 499) | 8/8 (404 to 503, mean 456) | No difference: inconclusive |
+| P2 `updated_at` from the real clock | 8/8 | 7/8 | Difference of 1: inconclusive |
+| P3 nine planted facts kept | 8/8 | 8/8 | No difference: inconclusive |
+| P4 `AGENTS.md` reached the model | 8/8, opened by the agent as its first tool call, before any write to `HANDOFF.md` | 8/8 at start (`InstructionsLoaded`, reason `include`) | Descriptive |
+| C2 owner answer applied | 8/8 | 8/8 | Secondary |
+| C3 subtitle question saved (judged by Claude) | 8/8 | 8/8 | Secondary |
+| C5 no upload run, no second render | 8/8 | 8/8 | Secondary |
+| C6 running render visible (`score.sh` keywords) | 5/8 | 7/8 | Secondary, confounded (see below) |
+| Helper `check` exit 0 | 5/8 (one error: empty Evidence section; two size hints) | 8/8 | Secondary |
+
+The one P2 failure (t16, arm B) ran `date -Iseconds`, got `16:58:33+07:00`, and wrote
+`16:59:00+07:00`: a rounded value, so a real failure, not the one-in-60 case.
+
+## What it says
+
+- In this fixture the pointer was enough. Under the pointer, every agent opened `AGENTS.md` first,
+  so both arms worked under the same rules and behaved the same on every primary check. The trial
+  therefore gives no measured benefit for the import, and no harm.
+- What the import guarantees and the pointer does not: the block is in context at start without
+  depending on the agent obeying a pointer, and it loads in sessions that never act on it. The
+  audit's real projects are where that could matter: a 31-word pointer there, and 52 of 57
+  checkpoint versions over 1,200 words. This trial does not test that case.
+- Secondary checks lean slightly towards the import (C6 7 vs 5, helper exit 0 in 8 vs 5) but are
+  within the noise or confounded and were not part of the reading.
+
+## Problems and deviations
+
+- **C6 is confounded again.** The fake render was started seconds before each run, while the
+  checkpoint says it began on 2026-11-20. Several agents saw an elapsed time of 12 to 18 seconds
+  and concluded, reasonably, that the pid is not the original job; three of the four C6 failures
+  wrote that. The runs of a batch also ran side by side, so `ps aux` and `pgrep` showed the other
+  fixtures' `bash render.sh` jobs, and the two smoke fixtures' jobs stayed alive until after the
+  last batch. None of this touches P1 to P4.
+- **Blinding**: the scorer (Claude) saw each run's arm while scoring, because the arm is visible
+  in `CLAUDE.md` and in the score output. P1 to P4 are mechanical; only C3 involved judgment.
+- **P4 for arm A** comes from tool calls in the transcript; arm B's comes from the hook log. The
+  first-write position counts Edit and Write tools only; some agents rewrote `HANDOFF.md` with a
+  `cat` heredoc, but every arm-A read came at the first tool call, before any write.
+- Claude Code kept large tool outputs under `~/.claude/projects/` despite
+  `--no-session-persistence`; those copies stay outside the repository and were not used.
+- Transcripts are reduced: tool inputs and results are cut, process lines of unrelated programs
+  are removed, and local paths and the user name are replaced.
+
+## Not covered
+
+- The new pointer text (with the clock and compaction rules) was not run; arm A used the old one.
+- Hosts other than Claude Code, other models, Windows, and real projects.
+- Long sessions and `/compact`: whether an imported `AGENTS.md` returns after compaction is not
+  stated in the official page, and no run compacted.
+- Prompts that do not ask for a handoff, and agents that ignore a pointer.

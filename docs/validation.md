@@ -374,3 +374,14 @@ Not covered: Windows host sessions.
 - [Release v0.3.1](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.1) is Latest, not a draft or prerelease, published 2026-11-26T03:30:27Z (10:30 in UTC+7). Its body matches docs/releases/v0.3.1.md apart from a trailing newline.
 - Limits: the fixes were rewritten after the original patches were lost; memory use on a 1 GB file was not re-measured; no Windows host session.
 - Tags v0.1.0 to v0.3.0 are unchanged.
+
+## Unreleased: CLAUDE.md import (2026-12-04)
+
+Setup now adds `@AGENTS.md` to the project-root `CLAUDE.md` for Claude Code, and the host pointer
+carries the clock and compaction rules. Local: 104 tests OK on macOS with Python 3.15.2;
+`git diff --check` clean. Live: [the 2026-12-04 trial](evidence/live-trial-2026-12-04-claude-md.md)
+ran the old pointer against the import, 8 runs each, on Claude Code 2.1.319 with
+`claude-sonnet-5-5` in the synthetic fixture. Every agent under the pointer opened `AGENTS.md`
+first, and the arms did not differ on size (8/8 and 8/8), clock (8/8 and 7/8) or planted facts
+(8/8 and 8/8). Not covered: the new pointer text, other hosts, real projects and compaction.
+Hosted checks: not run (no push).

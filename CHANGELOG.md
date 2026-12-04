@@ -15,6 +15,11 @@ Changed (guidance):
 - The pointer for hosts that do not load `AGENTS.md` (for example `GEMINI.md`) now carries the
   two rules the v0.3.0 trial measured: paste `date -Iseconds` into updated_at, and compact a
   checkpoint over 1,200 words in the same save. The new pointer text itself is not trial-tested.
+- Trial ([record](docs/evidence/live-trial-2026-12-04-claude-md.md)): with a project `CLAUDE.md`
+  holding the old pointer or the import, 8 Claude Code runs each in the synthetic fixture, every
+  pointer run opened `AGENTS.md` first and the arms did not differ on checkpoint size, clock or
+  planted facts. The import is the documented route and removes the dependence on the agent
+  following a pointer; no behavioral gain was measured.
 
 Compatibility: format `cross-agent-handoff/1` unchanged; existing routing keeps working.
 
