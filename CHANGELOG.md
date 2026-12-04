@@ -17,8 +17,9 @@ Changed (guidance):
   checkpoint over 1,200 words in the same save. The new pointer text itself is not trial-tested.
 - Trial ([record](docs/evidence/live-trial-2026-12-04-claude-md.md)): with a project `CLAUDE.md`
   holding the old pointer or the import, 8 Claude Code runs each in the synthetic fixture, every
-  pointer run opened `AGENTS.md` first and the arms did not differ on checkpoint size, clock or
-  planted facts. The import is the documented route and removes the dependence on the agent
+  pointer run opened `AGENTS.md` first. The arms did not differ on checkpoint size or planted
+  facts, and the clock check differed by one run (8/8 and 7/8), which the reading rule counts as
+  inconclusive. The import is the documented route and removes the dependence on the agent
   following a pointer; no behavioral gain was measured.
 
 Compatibility: format `cross-agent-handoff/1` unchanged; existing routing keeps working.

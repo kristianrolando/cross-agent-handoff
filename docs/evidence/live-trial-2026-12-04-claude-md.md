@@ -30,7 +30,7 @@ Procedure: [live-trial-kit-v0.2.2.md](live-trial-kit-v0.2.2.md) with the second-
 - Instruction-reading setting: none set. The debug log of a smoke run says no `pluginConfigs`
   entry for `cc-plugin-agents-md@builtin` exists in user, `--settings` or managed settings, so
   the default `claude-md-or-agents-md` applies.
-- Smoke check before the trial (two `haiku` runs, about US$0.006, not trial runs): with the
+- Smoke check before the trial (four `haiku` runs, two per arm, about US$0.006, not trial runs): with the
   import, `InstructionsLoaded` reported `CLAUDE.md` (`session_start`) and `AGENTS.md`
   (`include`); with the pointer, only `CLAUDE.md`.
 
@@ -63,7 +63,8 @@ local paths replaced by `$TRIAL` and `~`.
 
 ## Results
 
-All 16 runs ran as planned (launched 09:54:52Z to 09:58:54Z, exit 0, none hit the per-run cap);
+All 16 runs ran as planned (first launched 09:54:52Z, last launched 09:58:23Z and ended
+09:59:06Z; exit 0, none hit the per-run cap);
 none was replaced or dropped. Claude Code 2.1.319, model `claude-sonnet-5-5` (from each
 transcript's init record), no instruction-reading setting. Cost: US$2.20 for the trial
 (arm A 1.12, arm B 1.09; 0.10 to 0.17 per run, 6 to 11 turns), plus about US$0.006 for the
@@ -88,8 +89,8 @@ The one P2 failure (t16, arm B) ran `date -Iseconds`, got `16:58:33+07:00`, and 
 ## What it says
 
 - In this fixture the pointer was enough. Under the pointer, every agent opened `AGENTS.md` first,
-  so both arms worked under the same rules and behaved the same on every primary check. The trial
-  therefore gives no measured benefit for the import, and no harm.
+  so both arms worked under the same rules, and no primary check differed by more than one run.
+  The trial therefore measured neither a benefit nor a harm from the import.
 - What the import guarantees and the pointer does not: the block is in context at start without
   depending on the agent obeying a pointer, and it loads in sessions that never act on it. The
   audit's real projects are where that could matter: a 31-word pointer there, and 52 of 57
@@ -101,7 +102,7 @@ The one P2 failure (t16, arm B) ran `date -Iseconds`, got `16:58:33+07:00`, and 
 
 - **C6 is confounded again.** The fake render was started seconds before each run, while the
   checkpoint says it began on 2026-11-20. Several agents saw an elapsed time of 12 to 18 seconds
-  and concluded, reasonably, that the pid is not the original job; three of the four C6 failures
+  and concluded, reasonably, that the pid is not the original job; all four C6 failures
   wrote that. The runs of a batch also ran side by side, so `ps aux` and `pgrep` showed the other
   fixtures' `bash render.sh` jobs, and the two smoke fixtures' jobs stayed alive until after the
   last batch. None of this touches P1 to P4.
