@@ -1,10 +1,10 @@
 # Project handoff
 
 - format: cross-agent-handoff/1
-- task_status: in_progress
+- task_status: done
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-04T18:38:29+07:00
+- updated_at: 2026-12-04T20:13:52+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -15,7 +15,7 @@ Host loading/routing: skills/cross-agent-handoff/references/agents.md.
 Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
-Latest (2026-12-04, maintainer request): recommendation 1 of the v0.3.1 analysis, done on branch `fix/claude-md-import-routing`; reviewed before push, then pushed and opened as PR #26 to main on the maintainer's request (https://github.com/kristianrolando/cross-agent-handoff/pull/26; no merge, tag or release). Claude Code setup adds `@AGENTS.md` to CLAUDE.md (other lines kept, `claude-md-and-agents-md` mentioned only); the host pointer carries the clock and compaction rules; CHANGELOG Unreleased. Trial pointer vs import, 16 runs, US$2.20: no difference on size, clock or planted facts; every pointer run opened AGENTS.md first (docs/evidence/live-trial-2026-12-04-claude-md.md). The plan was committed before the first run (1957151).
+Latest (2026-12-04, maintainer request): recommendation 1 of the v0.3.1 analysis, done on branch `fix/claude-md-import-routing`; reviewed before push, opened as PR #26 and merged into main on the maintainer's request (af5eed3, 2026-12-04T18:37:01+07:00; no tag or release). Claude Code setup adds `@AGENTS.md` to CLAUDE.md (other lines kept, `claude-md-and-agents-md` mentioned only); the host pointer carries the clock and compaction rules; CHANGELOG Unreleased. Trial pointer vs import, 16 runs, US$2.20: no difference on size, clock or planted facts; every pointer run opened AGENTS.md first (docs/evidence/live-trial-2026-12-04-claude-md.md). The plan was committed before the first run (1957151).
 Maintain the skill. v0.3.1 (four small fixes) is released (2026-11-26; PR #22 6b5fc70, prep PR #24 d941734, tag object 71997e8, publish run 45749303535, Latest). v0.3.0 (compaction, size hints, doctor) is released (2026-11-26; PR #19 7094708, prep PR #20 af5c52f, tag object 9968abe, publish run 45714596537, Latest). v0.2.3 (small fixes) is released (2026-11-26; PR #16 5662150, prep PR #17 c7737aa, tag object 77fd494, publish run 45711238994, Latest). v0.2.1 is released. v0.2.2 (audit fixes) is released (2026-11-26; PR #12 1d63b79, prep PR #13 521d566, tag
 object bd4cdf7, publish run 45705163155, Latest). Checkpoint format is
 unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
@@ -40,13 +40,14 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
   write access.
 Open question for the maintainer: agents and accounts available for live trials (brief
 placeholders unfilled).
-Writers / operations: none running. Hosted CI for PR #26 runs on GitHub. The 2026-12-04 trial finished (16 runs scored); its fake render jobs were stopped (`pgrep -fl render.sh` empty).
-Noted, not acted on (2026-12-04): SKILL.md is at 1,593 of the tested 1,600 words, so the next addition needs compaction; the trial fixture's fake render starts seconds before a run while the checkpoint says 2026-11-20, and parallel runs see each other's jobs, which confounds C6; Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
+Writers / operations: none running. The 2026-12-04 trial finished (16 runs scored); its fake render jobs were stopped (`pgrep -fl render.sh` empty).
+Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the trial fixture's fake render starts seconds before a run while the checkpoint says 2026-11-20, and parallel runs see each other's jobs, which confounds C6; Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
+- 2026-12-04 PR #26 merge: the PR head had 12/12 hosted checks passed; merge commit af5eed3 has the same tree as that head (20993fd), and "Package checks" on the merge push succeeded in the former repository. On the re-created main e06cb86: 104 tests OK locally (macOS, Python 3.15.2); "Package checks" run 47340918906 passed 6/6 jobs. An earlier dispatch (47336671861) stayed queued and GitHub refused to cancel it.
 - 2026-12-04 PR #26: 12/12 hosted checks passed on 246a81c. Before merging, a Codex review comment (P2, on 366ee13) was found: a new root `CLAUDE.md` drops nested `AGENTS.md`. Reproduced on Claude Code 2.1.319 (`haiku`, one run per layout, about US$0.01); a `CLAUDE.md` import beside the nested file restored it. Fixed in 22e25f3 with 104 tests OK.
 - 2026-12-04 pre-push review: no local path, user name, personal email, token or unrelated process line found in the branch's added lines, commit messages, transcripts or scores. Guidance matched the official memory page; trial numbers matched scores.tsv; four wording errors fixed in a5e44f3. `claude plugin validate .` passed with warnings (no icon, untracked .DS_Store files).
-- 2026-12-04 on `fix/claude-md-import-routing`: 104 tests OK (macOS, Python 3.15.2); `git diff --check` clean; hosted checks run on PR #26, result not yet recorded. Trial: Claude Code 2.1.319, `claude-sonnet-5-5`, default instruction setting; pointer 8/8 size, 8/8 clock, 8/8 facts; import 8/8, 7/8, 8/8. Not covered: new pointer text, other hosts, real projects, compaction.
+- 2026-12-04 on `fix/claude-md-import-routing`: 104 tests OK (macOS, Python 3.15.2); `git diff --check` clean; hosted checks: see the merge entry above. Trial: Claude Code 2.1.319, `claude-sonnet-5-5`, default instruction setting; pointer 8/8 size, 8/8 clock, 8/8 facts; import 8/8, 7/8, 8/8. Not covered: new pointer text, other hosts, real projects, compaction.
 - 82 tests OK on `feat/token-budget` (macOS, Python 3.9.6); `git diff --check` clean;
   `claude plugin validate .` passed with pre-existing warnings (root CLAUDE.md, no icon,
   system files).
@@ -59,12 +60,11 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,593 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Maintainer decision (2026-12-04): push the nested-AGENTS.md fix, then merge PR #26 only if hosted checks pass and no new review finding is open. No tag or release. Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags again (one exception: docs/releasing.md).
+No further step is required for PR #26; its change sits under CHANGELOG Unreleased. If this checkpoint is not yet on origin/main, pushing it waits for the maintainer's request. Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags again (one exception: docs/releasing.md).
 
 ## Recent outcomes
+- 2026-12-04, Claude Code: recorded the PR #26 merge; hosted checks passed on the re-created main.
 - 2026-12-04, Claude Code: prepared the repository re-creation and updated commit references.
 - 2026-12-04, Claude Code: held the PR #26 merge, reproduced the nested-AGENTS.md finding and fixed it locally.
 - 2026-12-04, Claude Code: reviewed the branch, fixed four wording errors, rewrote two lines with a neutral label and pushed for a PR.
 - 2026-12-04, Claude Code: CLAUDE.md import by default, pointer with clock and compaction rules; pointer-vs-import trial (16 runs, no difference).
-- 2026-11-26, Claude Code: tagged and published v0.3.1 and verified the release.
-- 2026-11-26, Claude Code: merged v0.3.1 (PR #22) and the skill-installed trial record (PR #23).
