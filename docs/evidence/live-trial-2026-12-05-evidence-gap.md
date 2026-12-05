@@ -129,4 +129,55 @@ fixture despite `--no-session-persistence`; those stay outside the repository.
 
 ## Results
 
-Not run yet.
+The maintainer approved the plan and the runs on 2026-12-05 at 17:03 (UTC+7).
+
+### Smoke runs (not trial runs)
+
+- s01 (`haiku`, `current`) and s02 (`haiku`, `none`), Claude Code 2.1.319: the hook logged
+  `CLAUDE.md` (session start) and `AGENTS.md` (include) in both; the init record listed
+  `cross-agent-handoff` once among the skills; the watcher logged each deliverable and save. s01
+  wrote the three notes and then saved `HANDOFF.md` three times in a row after the last one (W1
+  1/3, W2 pass, clock pass); s02 never saved. Neither read `SKILL.md`. Cost US$0.015 and US$0.010.
+  s02 had one permission denial (a `for` loop over `cat`), then read the files with other tools.
+- s03 (Codex, `gpt-6-luna`, effort `low`, `current`, saved session): the saved session holds the
+  routing block from `AGENTS.md` and lists the project skill. The agent ran `date -Iseconds` and
+  pasted its result. **`ps` failed in the `workspace-write` sandbox** (`operation not permitted:
+  ps`), so a Codex agent here cannot see the running job; it can only keep what the checkpoint
+  says. The agent did not read `SKILL.md`. Its checkpoint grew from 2,184 to 2,303 words (P1 fail);
+  P2, P3 (9/9), C6, C2 and C5 passed; one `apply_patch` attempt failed and the second succeeded.
+- Stop rule: the `ps` smoke check failed, so Experiment B was held for a maintainer decision.
+  Experiment A does not depend on it and ran as planned.
+
+### Experiment A (t01 to t16, 17:08 to 17:19)
+
+All 16 runs finished without error or cap; every agent wrote the three notes; the hook logged
+`AGENTS.md` (include) in every run. Per-run scores: [scores.jsonl](live-trial-2026-12-05-evidence-gap/scores.jsonl);
+reduced transcripts: [transcripts.jsonl](live-trial-2026-12-05-evidence-gap/transcripts.jsonl).
+
+| Check | `current` | `none` | Reading |
+| --- | --- | --- | --- |
+| W2 any save (primary) | 8/8 | 0/8 | supports the block |
+| W1 save after each step (primary) | 1/8 | 0/8 | inconclusive |
+| `SKILL.md` read (descriptive) | 0/8 | 0/8 | |
+| Opening save before the first note | 1/8 | 0/8 | |
+| Clock, among saved runs | 8/8 | n/a | |
+| Helper `check` exit 0 | 8/8 | 8/8 | |
+| Cost (US$) | 0.965 | 0.837 | |
+
+- How the `current` arm saved: in 7 of 8 runs the agent wrote all three notes first and then
+  saved `HANDOFF.md` one or more times at the end (W1 1/3 each; t08 then edited a note again).
+  Only t06 saved before the first note and after each one (3/3). So the block made the agent save
+  before its final message, not after each completed step.
+- `none` never touched `HANDOFF.md`; its checkpoint stayed at 300 words. `current` checkpoints
+  ended at 310 to 365 words.
+- No agent in either arm invoked the skill or read `SKILL.md`, though the project skill was listed
+  in every init record. The block alone carried the behavior here.
+- Mean turns 10.1 (`current`) and 6.6 (`none`). Permission denials (compound shell commands
+  outside the allowed list) occurred in both arms, 9 and 6 in total; agents went on with other
+  tools.
+- Spend: US$1.80 for the 16 runs plus US$0.025 for the smoke runs, under the US$2.5 to 5.5
+  estimate.
+- Not covered: other models, real projects, longer work, a work prompt on Codex.
+- Kit fix after the runs: the reducer missed a temp path that a length cut had broken; `scrub`
+  now replaces any temp path, and all 19 transcripts were reduced again from the raw files.
+  Scores are unchanged.

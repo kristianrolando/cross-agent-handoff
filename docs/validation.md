@@ -431,3 +431,19 @@ CHANGELOG dated 2026-12-05. Tag and publication wait for the maintainer.
 - [Release v0.3.2](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.2) is Latest, not a draft or prerelease, has no assets, and was published 2026-12-05T07:13:06Z (14:13 in UTC+7). Its body matches docs/releases/v0.3.2.md apart from a trailing newline.
 - Limits: Antigravity App and IDE, Windows host sessions and older Antigravity versions were not tried; the install routes were not re-run for this release.
 - Tags v0.1.0 to v0.3.1 are unchanged.
+
+## Install routes after v0.3.2 (2026-12-05)
+
+- Claude Code plugin, on the maintainer's machine with their permission: before, the installed
+  plugin was 0.3.1 from commit `794b5ab` of the pre-rewrite history. The plugin was uninstalled,
+  the `cross-agent-tools` marketplace removed and re-added from `kristianrolando/cross-agent-handoff`,
+  and the plugin installed again: version 0.3.2, commit `0e40fd7` (main after PR #3), enabled. The
+  cache folder matches `git archive 0e40fd7` of the plugin path apart from Claude Code's own
+  `.in_use` marker. Older cache folders (0.2.1 to 0.3.1) remain; Claude Code manages them. No
+  Claude Code hook or setting points at a versioned cache path.
+- Not changed, reported to the maintainer: an Antigravity user copy of the plugin is still 0.3.1,
+  and hooks in another of the maintainer's projects point at it.
+- Skills CLI 1.10.1, README route, in a temporary project with `--copy` and telemetry off: the
+  skill landed as real directories (not links) in `.agents/skills` and `.claude/skills`, identical
+  to the skill at `0e40fd7`; the lock file records that commit and copy mode. The user-level skill
+  folders and the global lock file were unchanged.

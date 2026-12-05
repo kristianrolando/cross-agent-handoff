@@ -445,6 +445,8 @@ def scrub(s, dest):
     s = s.replace(dest, '$TRIAL').replace(os.path.realpath(dest), '$TRIAL')
     home = os.path.expanduser('~')
     s = s.replace(home, '~')
+    # Results are cut to a length, so a cut path no longer matches dest: replace any temp path.
+    s = re.sub(r'(/private)?(/tmp|/var/folders)/[^\s"\'\\]*', '$TMP', s)
     user = os.path.basename(home)
     return re.sub(r'\b%s\b' % re.escape(user), 'USER', s) if user else s
 
