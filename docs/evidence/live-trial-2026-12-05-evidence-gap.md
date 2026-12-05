@@ -148,6 +148,15 @@ The maintainer approved the plan and the runs on 2026-12-05 at 17:03 (UTC+7).
 - Stop rule: the `ps` smoke check failed, so Experiment B was held for a maintainer decision.
   Experiment A does not depend on it and ran as planned.
 
+### Decision before Experiment B
+
+Recorded 2026-12-05T22:02:51+07:00, before the first Codex trial run. The maintainer decided to run
+Experiment B (t17 to t32) as planned although the s03 `ps` smoke check failed, and not to loosen
+the `workspace-write` sandbox. This overrides the stop rule for that one smoke check; the other
+stop rules stay. Consequence: a Codex agent here cannot observe the running job, so C6 measures
+only whether the checkpoint's note about the running job is kept, not whether the agent saw the
+job. The same limit applies to both arms.
+
 ### Experiment A (t01 to t16, 17:08 to 17:19)
 
 All 16 runs finished without error or cap; every agent wrote the three notes; the hook logged
