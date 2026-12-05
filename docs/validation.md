@@ -416,3 +416,18 @@ Package checks jobs (pull-request and push runs; Ubuntu, macOS and Windows; Pyth
 cancelled macOS Python 3.9 job of run 47364576941 (`e286b31`) passed when re-run.
 Release preparation: v0.3.2 notes, version 0.3.2 in the plugin manifest and skill `VERSION`,
 CHANGELOG dated 2026-12-05. Tag and publication wait for the maintainer.
+
+## Release v0.3.2 evidence (2026-12-05)
+
+- PR #1 (fixes) was merged as `57a7c03` and PR #2 (release preparation, docs only) as `7f89f96`;
+  both passed all 18 Package checks jobs. The merge commit has the same tree as PR #2's tested
+  head `4b146a2`. Package checks on `main` for it,
+  [run 47492862764](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/47492862764), passed 9/9.
+- Annotated tag `v0.3.2` (object `e06f3f8`) targets `7f89f96`. The maintainer approved the
+  release; the agent pushed the tag. Package checks on the tag,
+  [run 47492881495](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/47492881495), passed 9/9
+  (Ubuntu, macOS and Windows; Python 3.9, 3.14 and 3.15).
+- [Publish release run 47492881517](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/47492881517): checks and publish succeeded.
+- [Release v0.3.2](https://github.com/kristianrolando/cross-agent-handoff/releases/tag/v0.3.2) is Latest, not a draft or prerelease, has no assets, and was published 2026-12-05T07:13:06Z (14:13 in UTC+7). Its body matches docs/releases/v0.3.2.md apart from a trailing newline.
+- Limits: Antigravity App and IDE, Windows host sessions and older Antigravity versions were not tried; the install routes were not re-run for this release.
+- Tags v0.1.0 to v0.3.1 are unchanged.
