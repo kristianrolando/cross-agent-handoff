@@ -24,7 +24,7 @@ NAME = 'cross-agent-handoff'
 MANIFEST = 'MANIFEST.sha256'
 SKIP = {'__pycache__', '.DS_Store', MANIFEST}
 HOOK_HOSTS = ('claude', 'codex', 'antigravity')
-# Fewest folders that reach each host, from references/agents.md (rechecked 2026-11-02).
+# Fewest folders that reach each host, from references/agents.md (rechecked 2026-12-05).
 PROJECT = {'claude': '.claude/skills', 'codex': '.agents/skills', 'antigravity': '.agents/skills',
            'cursor': '.agents/skills', 'gemini': '.agents/skills', 'copilot': '.agents/skills',
            'opencode': '.agents/skills', 'cline': '.claude/skills'}

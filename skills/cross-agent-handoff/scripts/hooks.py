@@ -47,7 +47,7 @@ NOTES = {
              'open /hooks in Codex. Commands use absolute paths; rerun install if the project moves.',
     'antigravity': 'Antigravity reads .agents/hooks.json in the App, IDE and CLI. Commands use '
                    'absolute paths; rerun install if the project moves. SessionStart context '
-                   'injection is unverified in a live session.',
+                   'reached the model in Antigravity CLI 1.5.24; the App and IDE are unverified.',
 }
 
 
