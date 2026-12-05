@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: not_ready
 - writer: Claude Code (Experiment B session)
-- updated_at: 2026-12-05T22:02:58+07:00
+- updated_at: 2026-12-05T22:05:29+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -21,9 +21,10 @@ Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in In
 
 ## State
 Experiment B (2026-12-05): maintainer decided to run t17-t32 as planned with `ps` blocked, sandbox unchanged (recorded in the trial doc, commit 7689373).
-Run (background, started 2026-12-05T22:02:58+07:00; do not rerun to test state):
-`CODEX=/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex bash docs/evidence/live-trial-2026-12-05-evidence-gap/run.sh $SCRATCH/evidence-gap-b docs/evidence/live-trial-2026-12-05-evidence-gap/schedule.tsv t17`
-Codex CLI 0.173.0-alpha.4.1 (checked). Output: $SCRATCH/evidence-gap-b (progress.log, scores.jsonl, transcripts.jsonl, logs/); console in runner.log there.
+First command (started 2026-12-05T22:03:11+07:00, from t17) stopped after t17: false limit match on SKILL.md text; verified in the log, detector narrowed, t17 kept.
+Run (background, started 2026-12-05T22:05:29+07:00; do not rerun to test state):
+`CODEX=/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex bash docs/evidence/live-trial-2026-12-05-evidence-gap/run.sh $SCRATCH/evidence-gap-b docs/evidence/live-trial-2026-12-05-evidence-gap/schedule.tsv t18`
+Codex CLI 0.173.0-alpha.4.1. Output: that folder (progress.log, scores.jsonl, transcripts.jsonl, logs/); console in runner-t18.log.
 Released versions, one line each (details in CHANGELOG.md, docs/releases/ and docs/validation.md):
 - v0.3.2: writer check, F14, Antigravity `systemMessage`, CLAUDE.md import; PR #1 57a7c03, prep PR #2 7f89f96, record PR #3 0e40fd7.
 - v0.3.1: F28-F30, F33 fixes, PR #22 6b5fc70, 103 tests, 12 hosted checks; fixes were rewritten after the audit patches were lost. Skill-installed trial (PR #23): no measurable difference.

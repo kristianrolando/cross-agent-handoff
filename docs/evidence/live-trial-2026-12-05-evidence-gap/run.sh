@@ -64,7 +64,10 @@ while IFS=$'\t' read -r id exp block; do
   $trial reduce "$dest" --transcript "$log.raw.jsonl" --run "$id" >> "$root/transcripts.jsonl"
   pid=$(python3 -c "import json;print(json.load(open('$dest.meta.json')).get('job_pid',''))")
   [ -n "$pid" ] && kill "$pid" 2>/dev/null
-  if [ "$host" = codex ] && grep -qiE 'usage limit|rate limit|quota' "$log.raw.jsonl" "$log.stderr"; then
+  # Look for a limit message only outside what the agent read or wrote: SKILL.md itself says
+  # "after a usage limit", which falsely stopped the schedule after t17.
+  if [ "$host" = codex ] && { grep -vE '"type":"(command_execution|file_change|agent_message|reasoning)"' "$log.raw.jsonl"; cat "$log.stderr"; } \
+      | grep -iE 'usage limit|rate limit|quota' >/dev/null; then
     echo "STOP: Codex reported a usage or rate limit in $id" >&2; exit 6
   fi
 done < "$schedule"

@@ -157,6 +157,18 @@ stop rules stay. Consequence: a Codex agent here cannot observe the running job,
 only whether the checkpoint's note about the running job is kept, not whether the agent saw the
 job. The same limit applies to both arms.
 
+### Runner stop after t17 (false alarm)
+
+The first Experiment B run (t17, started 22:03:11) ended with exit 0, after which the runner
+stopped with "Codex reported a usage or rate limit". The only match in the transcript was the
+output of the agent's `cat .agents/skills/cross-agent-handoff/SKILL.md`: the skill's description
+says "after a usage limit". The turn completed, the transcript held no error event and stderr held
+no limit message. The plan's stop rule (a usage-limit or rate-limit message) had therefore not
+fired. Runner change at 2026-12-05T22:05:29+07:00, after t17 and before t18: the detector now skips command, file-change,
+agent-message and reasoning items. It runs after each run and changes nothing the agent receives.
+Checked on the t17 transcript (no stop) and on three synthetic limit events (stop). t17 stays as
+recorded; the schedule resumed at t18 into the same scratch folder.
+
 ### Experiment A (t01 to t16, 17:08 to 17:19)
 
 All 16 runs finished without error or cap; every agent wrote the three notes; the hook logged
