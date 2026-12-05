@@ -20,8 +20,10 @@ python3 SKILL/scripts/inject.py --project PROJECT
 python3 SKILL/scripts/snapshot.py --project PROJECT
 ```
 
-A warning means the predecessor probably stopped before saving. Recover from the actual files
-with [recovery.md](recovery.md); do not trust the checkpoint alone. Tracked files identical to
+A warning means another session or job may still be writing, or the predecessor stopped
+before saving. Check for active writers first (the user, running processes, an advisory
+lock), then recover from the actual files with [recovery.md](recovery.md); do not trust the
+checkpoint alone. Tracked files identical to
 Git HEAD are not reported, so a fresh clone or checkout does not trigger it.
 
 The scripts need Python 3.9+ and only the standard library. They run only in a project that
@@ -49,13 +51,13 @@ The skill copy for that host must exist in the project (`.claude/skills/` for Cl
 interpreter command (default `python3`, or `python` on Windows). The bundled Claude plugin
 ships no hooks: plugin hooks start as soon as the plugin is enabled, which would not be opt-in.
 
-## Host support (official documentation checked 2026-11-08)
+## Host support (official documentation checked 2026-12-05)
 
 | Host | Config written | Events used | Status |
 | --- | --- | --- | --- |
 | Claude Code | `.claude/settings.local.json` (`--shared`: `.claude/settings.json`) | `SessionStart` → inject; `Stop`, `StopFailure`, `PreCompact` → snapshot | Events and formats documented. `Stop` does not run on API errors; `StopFailure` does, including `rate_limit`. Hook execution on Windows not verified here. |
 | Codex | `.codex/hooks.json`, with `commandWindows` | `SessionStart` → inject; `Stop`, `PreCompact` → snapshot | Documented. Hooks run only after review and trust in `/hooks`, and project hooks need a trusted project. No usage-limit event is documented. |
-| Antigravity App, IDE, CLI | `.agents/hooks.json`, entry `cross-agent-handoff` | `SessionStart` → inject (`injectSteps`); `Stop` → snapshot | Events and file documented. Whether `ephemeralMessage` context is visible to the model, and trust or Windows behavior, are unverified. |
+| Antigravity App, IDE, CLI | `.agents/hooks.json`, entry `cross-agent-handoff` | `SessionStart` → inject (`injectSteps` with `systemMessage`); `Stop` → snapshot | Events, file and `systemMessage` documented; `ephemeralMessage`, used up to v0.3.1, is deprecated. Trust and Windows behavior unverified. |
 | Cursor, Gemini CLI, Copilot, OpenCode, Cline | none | none | Not verified in this release; use inject by hand at session start. |
 
 Codex and Antigravity commands contain absolute paths because neither documents a
@@ -65,9 +67,10 @@ interrupted turn still appear in the live inject scan.
 
 Live evidence so far (docs/evidence/live-trial-2026-11-08.md): Claude Code 2.1.318
 print-mode sessions ran `SessionStart` and `Stop`, and the model quoted the injected context.
-Antigravity CLI 1.4.12 ran `Stop` and wrote snapshots. Not yet observed: `StopFailure` on a real
-limit, `PreCompact`, the guard, Codex hooks after trust in `/hooks`, and whether Antigravity's
-`injectSteps` context reaches the model.
+Antigravity CLI 1.4.12 ran `Stop` and wrote snapshots. On 2026-12-05 Antigravity CLI 1.5.24
+ran this skill's `SessionStart` inject in a temporary project, and the model quoted a code
+from the injected context. Not yet observed: `StopFailure` on a real limit, `PreCompact`, the guard, Codex hooks
+after trust in `/hooks`, and Antigravity App or IDE hooks.
 
 ## Optional staleness guard
 

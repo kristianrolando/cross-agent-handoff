@@ -25,8 +25,28 @@ Changed (guidance):
   facts, and the clock check differed by one run (8/8 and 7/8), which the reading rule counts as
   inconclusive. The import is the documented route and removes the dependence on the agent
   following a pointer; no behavioral gain was measured.
+- The warning about files or commits newer than the checkpoint (inject output, SKILL.md resume
+  step 2, references/hooks.md) no longer says the previous session probably stopped before
+  saving. Another session or job may still be writing, so it asks to check for active writers
+  first, then recover from the files.
+- Host facts rechecked against official documentation on 2026-12-05: OpenCode now uses
+  `permissions` rules with the `skill` action; Cline activates a skill by slash command or a
+  matching request; cursor.com skill docs redirect to Grok Build (Agents Window), whose listed
+  folders are unchanged; Gemini CLI notes the move of unpaid-tier users to Antigravity CLI.
+
+Fixed:
+- `inject` escapes control characters (newlines, terminal escapes, Unicode line separators) in
+  everything it prints, so a file name can no longer add a fake `WARNING:` line to the resume
+  context (audit finding F14).
+- Antigravity hooks now inject the resume context as `systemMessage`; the hooks documentation
+  marks the old `ephemeralMessage` field as deprecated. Antigravity CLI 1.5.24 passed it to the
+  model in a temporary project (2026-12-05); the App and IDE were not tried.
+
+Checks: hosted CI adds Python 3.15 on Linux, macOS and Windows.
 
 Compatibility: format `cross-agent-handoff/1` unchanged; existing routing keeps working.
+Antigravity hooks installed by an earlier version keep calling the installed `inject.py`, so
+they switch to `systemMessage` when the skill copy is updated.
 
 ## 0.3.1 (2026-11-26)
 

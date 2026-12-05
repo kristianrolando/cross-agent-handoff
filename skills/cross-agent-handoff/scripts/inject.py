@@ -28,6 +28,9 @@ WIDTH = 300  # Characters per printed line; the checkpoint keeps the full text.
 # written as a list item or in bold, as agents often do.
 OPERATIONS = re.compile(r'^(?:[-*+]\s+)?(?:\*\*)?(?:Writers ?/ ?operations|Running renders|Renders)(?:\*\*)?\s*:', re.I)
 ITEM = re.compile(r'^(\s*)[-*+]\s+\S')
+# C0 and C1 controls except tab, plus Unicode line and paragraph separators.
+CONTROL = re.compile('[\x00-\x08\x0a-\x1f\x7f-\x9f  ]')
+ESCAPES = {'\n': '\\n', '\r': '\\r'}
 
 
 def operation_lines(text):
@@ -94,10 +97,10 @@ def build(root, checkpoint, config):
                         'before editing overlapping files.'.format(meta['handoff'], meta['writer']))
     changes = snapshot.changes_since_checkpoint(root, checkpoint, config)
     if changes['files'] or changes['commits']:
-        warnings.append('{} files and {} commits changed after {} was saved ({}). The previous session '
-                        'probably stopped before saving. Recover from the actual files; do not trust the '
-                        'checkpoint alone.'.format(len(changes['files']), len(changes['commits']),
-                                                   checkpoint, changes['reference']))
+        warnings.append('{} files and {} commits changed after {} was saved ({}). Another session or job may '
+                        'still be writing, or the last one stopped before saving. Check for active writers '
+                        'first, then recover from the actual files, not the checkpoint alone.'.format(
+                            len(changes['files']), len(changes['commits']), checkpoint, changes['reference']))
     if changes['truncated']:
         warnings.append('The change scan stopped early after {} entries; inspect the project directly.'.format(
             changes['scanned']))
@@ -139,14 +142,22 @@ def build(root, checkpoint, config):
     return lines
 
 
+def escape(line):
+    """Show control characters from project text (file names, commits) as escapes."""
+    return CONTROL.sub(lambda match: ESCAPES.get(match.group(), '\\u{:04x}'.format(ord(match.group()))), line)
+
+
 def render(lines, limit, output_format):
+    # Escape first: a file name with a newline could otherwise print a fake WARNING line.
+    lines = [escape(line) for line in lines]
     # The line cap alone does not bound size: one unwrapped checkpoint paragraph is one line.
     lines = [line if len(line) <= WIDTH else line[:WIDTH - 3] + '...' for line in lines]
     if len(lines) > limit:
         lines = lines[:limit - 1] + ['(output capped at {} lines)'.format(limit)]
     text = '\n'.join(lines)
     if output_format == 'antigravity':
-        return json.dumps({'injectSteps': [{'ephemeralMessage': text}]})
+        # Antigravity documents ephemeralMessage as deprecated; systemMessage replaces it.
+        return json.dumps({'injectSteps': [{'systemMessage': {'systemMessage': text}}]})
     return text
 
 

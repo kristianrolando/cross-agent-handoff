@@ -389,5 +389,24 @@ on Claude Code 2.1.319 with `haiku`, one run per layout, reading a file in the s
 `CLAUDE.md` the model reported the root and nested markers; with only a root import, the root
 marker; with a `CLAUDE.md` import beside both files, both again. The `.claude/AGENTS.md` and
 parent-directory cases follow the official page and were not run.
-Hosted checks: run on [PR #26](https://github.com/kristianrolando/cross-agent-handoff/pull/26);
-their results are not recorded here yet.
+Hosted checks: 12/12 passed on PR #26 in the former repository. After the repository was
+re-created, [run 47340918906](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/47340918906)
+passed 6/6 on main `e06cb86`.
+
+## Unreleased: writer warning, F14, Antigravity systemMessage (2026-12-05)
+
+Local: 106 tests OK on macOS with Python 3.15.2; `git diff --check` clean. New tests cover the
+changed-files warning (it asks to check active writers and fits one 300-character line), escaped
+control characters in a file name (one real `WARNING:` line, no raw escape byte), and the
+Antigravity step shape (`systemMessage` only).
+Documentation: the [Antigravity hooks page](https://antigravity.google/docs/hooks) lists
+`ephemeralMessage` as deprecated in favor of `systemMessage`, an object with its own
+`systemMessage` string, and lets each inject step carry one field. Host skill and hook facts were
+rechecked on official pages; `cursor.com/docs/skills` redirected to the Grok Build docs.
+Live, Antigravity CLI 1.5.24 with `gemini-4-carbon-low`, temporary projects, no global setting
+changed: a probe `SessionStart` hook returning `systemMessage` and one returning `ephemeralMessage`
+each delivered a planted code that the model repeated. Then this branch's skill copy and
+`hooks.py install --host antigravity` in a fresh project: the model repeated the code from the
+checkpoint's Next section and the escaped name of a file containing a newline, and the `Stop`
+hook wrote a snapshot. One run each. Not covered: the Antigravity App and IDE, Windows, trust
+prompts, and older Antigravity versions that may predate `systemMessage`.

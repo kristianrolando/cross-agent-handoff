@@ -134,11 +134,11 @@ The checkpoint links to existing requirements, architecture and backlog instead 
 | **Cline** | Native skill in `.cline/skills/` or `.claude/skills/` | Official discovery/slash invocation documented; `.agents/skills/` is not documented, so check the installer's destination; no live-app trial here. |
 | **Windsurf / other filesystem agents** | Explicitly read installed `SKILL.md` and checkpoint | Portable fallback; native discovery not verified for this package. |
 | Plain chat / uploads | Read supplied checkpoint and files | Snapshot only unless live filesystem tools are available. |
-| Optional Python scripts | Python 3.9+, standard library: helper, installer, snapshot, inject, hooks, lock | Hosted checks on Linux, macOS and Windows with Python 3.9 and 3.14. |
+| Optional Python scripts | Python 3.9+, standard library: helper, installer, snapshot, inject, hooks, lock | Hosted checks on Linux, macOS and Windows with Python 3.9, 3.14 and 3.15. |
 | Opt-in hooks | Claude Code, Codex, Antigravity | Claude Code SessionStart and Stop, and Antigravity CLI Stop, ran in live trials. StopFailure, PreCompact, trusted Codex hooks and Antigravity context injection not yet observed. See the [hook guide](skills/cross-agent-handoff/references/hooks.md). |
 | Concurrent overlapping writers | Requires separate coordination | An optional advisory lock makes a second writer visible; nothing locks source files. |
 
-New host routes were checked against [official documentation and installation paths](skills/cross-agent-handoff/references/agents.md), reviewed on 2026-11-02. Documented compatibility, installer checks and actual model trials are distinct; Claude Code, Codex and Antigravity CLI have recorded live handoffs. See [validation and coverage](docs/validation.md).
+New host routes were checked against [official documentation and installation paths](skills/cross-agent-handoff/references/agents.md), reviewed on 2026-12-05. Documented compatibility, installer checks and actual model trials are distinct; Claude Code, Codex and Antigravity CLI have recorded live handoffs. See [validation and coverage](docs/validation.md).
 
 ## What to expect
 

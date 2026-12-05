@@ -10,7 +10,7 @@ LICENSE, references, assets and scripts, into **one** supported location per hos
 below is a parent directory: append `cross-agent-handoff/SKILL.md` for the entry file.
 Inspect existing installations before replacing them. Avoid duplicate versions of the same skill.
 
-Official locations rechecked on 2026-11-02; features remain version/settings dependent.
+Official locations rechecked on 2026-12-05; features remain version/settings dependent.
 These are documented loading routes, not claims of live application tests.
 
 | Host | Project skill parent | User skill parent | Activation / discovery check |
@@ -18,11 +18,11 @@ These are documented loading routes, not claims of live application tests.
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` | Direct: `/cross-agent-handoff`; bundled plugin: `/cross-agent-handoff:cross-agent-handoff`. Does not read `.agents/skills/`. |
 | Codex | `.agents/skills/` (current directory up to repository root) | `~/.agents/skills/` | Ask `Use $cross-agent-handoff to resume this project.` or pick it from `/skills`. |
 | Google Antigravity | `.agents/skills/` (legacy `.agent/skills/`) | `~/.gemini/config/skills/` | App and CLI: `/cross-agent-handoff`; CLI `/skills reload` after adding it mid-session; IDE: inspect Customizations, then request the skill by name. |
-| Cursor | `.agents/skills/` or `.cursor/skills/`; also reads `.claude/skills/` | `~/.agents/skills/` or `~/.cursor/skills/` | Type `/cross-agent-handoff` in Agent chat. Remote agents need the skill in their actual workspace or supported sync route. |
-| Gemini CLI | `.agents/skills/` or `.gemini/skills/` (`.agents` wins) | `~/.agents/skills/` or `~/.gemini/skills/` | Check `/skills list`; request the skill by name and accept the activation consent prompt. `/skills reload` refreshes discovery. |
+| Cursor | `.agents/skills/` or `.cursor/skills/`; also reads `.claude/skills/` | `~/.agents/skills/` or `~/.cursor/skills/` | Type `/cross-agent-handoff` in Agent chat. Remote agents need the skill in their actual workspace or supported sync route. cursor.com docs now redirect to Grok Build (Agents Window); its Terminal UI reads `.grok/skills/` instead. |
+| Gemini CLI | `.agents/skills/` or `.gemini/skills/` (`.agents` wins) | `~/.agents/skills/` or `~/.gemini/skills/` | Check `/skills list`; request the skill by name and accept the activation consent prompt. `/skills reload` refreshes discovery. Unpaid-tier and Google One users were moved to Antigravity CLI on 2026-06-18. |
 | GitHub Copilot | `.github/skills/`, `.agents/skills/` or `.claude/skills/` | `~/.copilot/skills/` or `~/.agents/skills/` | No documented slash command; Copilot loads skills when relevant, so name the skill in the request. Locations and availability vary by app, CLI, IDE and cloud surface. |
-| OpenCode | `.opencode/skills/`, `.agents/skills/` or `.claude/skills/` | `~/.config/opencode/skills/`, `~/.agents/skills/` or `~/.claude/skills/` | Ask it to load `cross-agent-handoff` with its skill tool; check `permission.skill` if it is hidden or asks for approval. |
-| Cline | `.cline/skills/` (recommended), `.clinerules/skills/` or `.claude/skills/` | `~/.cline/skills/` | Skills are enabled when discovered; check its toggle in the Skills tab, then use `/cross-agent-handoff` or request it by name. Does not document `.agents/skills/`. |
+| OpenCode | `.opencode/skills/`, `.agents/skills/` or `.claude/skills/` | `~/.config/opencode/skills/`, `~/.agents/skills/` or `~/.claude/skills/` | Ask it to load `cross-agent-handoff` with its skill tool; check `permissions` rules with the `skill` action if it is hidden or asks for approval. |
+| Cline | `.cline/skills/` (recommended), `.clinerules/skills/` or `.claude/skills/` | `~/.cline/skills/` | Skills are enabled when discovered; check its toggle in the Skills tab, then use `/cross-agent-handoff`; it also activates when a request matches its description. Does not document `.agents/skills/`. |
 
 No single project folder reaches every host. `.agents/skills/` serves Codex, Antigravity,
 Cursor, Gemini CLI, Copilot and OpenCode; `.claude/skills/` serves Claude Code, Cursor, Copilot,
@@ -148,7 +148,7 @@ checkpoint and the files win; fix or delete the memory entry instead of repeatin
 - [Claude Code skills](https://code.claude.com/docs/en/skills) and [AGENTS.md loading](https://code.claude.com/docs/en/memory)
 - [Codex skills](https://learn.chatgpt.com/docs/build-skills) (formerly developers.openai.com/codex/skills)
 - [Antigravity skills](https://antigravity.google/docs/skills)
-- [Cursor skills](https://cursor.com/docs/skills)
+- [Cursor skills](https://cursor.com/docs/skills) (redirects to docs.grok.com, Agents Window)
 - [Gemini CLI skills](https://geminicli.com/docs/cli/skills/) and [context files](https://geminicli.com/docs/cli/gemini-md/)
 - [GitHub Copilot skills](https://docs.github.com/en/copilot/concepts/customizations/agent-skills)
 - [OpenCode skills](https://opencode.ai/docs/skills)
