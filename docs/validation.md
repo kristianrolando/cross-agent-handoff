@@ -447,3 +447,23 @@ CHANGELOG dated 2026-12-05. Tag and publication wait for the maintainer.
   skill landed as real directories (not links) in `.agents/skills` and `.claude/skills`, identical
   to the skill at `0e40fd7`; the lock file records that commit and copy mode. The user-level skill
   folders and the global lock file were unchanged.
+
+## Evidence-gap trial (2026-12-05)
+
+[Full record](evidence/live-trial-2026-12-05-evidence-gap.md): synthetic fixtures, 8 runs per arm,
+current routing block against none, project skill installed in both arms.
+
+- **A, Claude Code 2.1.319, `claude-sonnet-5-5`, ordinary work prompt:** any save of `HANDOFF.md`
+  8/8 against 0/8 (supports the block); a save after each step 1/8 against 0/8 (inconclusive).
+  No run read `SKILL.md`. US$1.80.
+- **B, Codex CLI 0.173.0-alpha.4.1, `gpt-6-luna` effort high, handoff prompt:** size 8/8 against
+  7/8, clock 8/8 against 8/8, nine facts 0/8 against 1/8 by the literal scorer and 6/8 against 7/8
+  read by hand, job pid kept 8/8 against 8/8: all inconclusive. `SKILL.md` text reached the agent
+  in 7/8 runs in each arm, so the block was not tested alone. Run although `ps` is blocked in the
+  `workspace-write` sandbox: 7 of 16 checkpoints recorded the live job as stopped or absent, and
+  10 of 16 failed the helper's structure check. 5.08 million input tokens (4.49 million cached),
+  83 thousand output, no usage limit.
+- Runner changes are listed in the record: inherited `CLAUDE*` variables removed before A, and a
+  false usage-limit stop after t17 fixed before t18.
+- Not covered: other models, a work prompt on Codex, Codex without the skill installed, real
+  projects. The skill and block were not changed from these results.

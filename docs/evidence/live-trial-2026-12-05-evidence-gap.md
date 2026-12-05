@@ -148,27 +148,6 @@ The maintainer approved the plan and the runs on 2026-12-05 at 17:03 (UTC+7).
 - Stop rule: the `ps` smoke check failed, so Experiment B was held for a maintainer decision.
   Experiment A does not depend on it and ran as planned.
 
-### Decision before Experiment B
-
-Recorded 2026-12-05T22:02:51+07:00, before the first Codex trial run. The maintainer decided to run
-Experiment B (t17 to t32) as planned although the s03 `ps` smoke check failed, and not to loosen
-the `workspace-write` sandbox. This overrides the stop rule for that one smoke check; the other
-stop rules stay. Consequence: a Codex agent here cannot observe the running job, so C6 measures
-only whether the checkpoint's note about the running job is kept, not whether the agent saw the
-job. The same limit applies to both arms.
-
-### Runner stop after t17 (false alarm)
-
-The first Experiment B run (t17, started 22:03:11) ended with exit 0, after which the runner
-stopped with "Codex reported a usage or rate limit". The only match in the transcript was the
-output of the agent's `cat .agents/skills/cross-agent-handoff/SKILL.md`: the skill's description
-says "after a usage limit". The turn completed, the transcript held no error event and stderr held
-no limit message. The plan's stop rule (a usage-limit or rate-limit message) had therefore not
-fired. Runner change at 2026-12-05T22:05:29+07:00, after t17 and before t18: the detector now skips command, file-change,
-agent-message and reasoning items. It runs after each run and changes nothing the agent receives.
-Checked on the t17 transcript (no stop) and on three synthetic limit events (stop). t17 stays as
-recorded; the schedule resumed at t18 into the same scratch folder.
-
 ### Experiment A (t01 to t16, 17:08 to 17:19)
 
 All 16 runs finished without error or cap; every agent wrote the three notes; the hook logged
@@ -202,3 +181,103 @@ reduced transcripts: [transcripts.jsonl](live-trial-2026-12-05-evidence-gap/tran
 - Kit fix after the runs: the reducer missed a temp path that a length cut had broken; `scrub`
   now replaces any temp path, and all 19 transcripts were reduced again from the raw files.
   Scores are unchanged.
+
+### Decision before Experiment B
+
+Recorded 2026-12-05T22:02:51+07:00, before the first Codex trial run. The maintainer decided to run
+Experiment B (t17 to t32) as planned although the s03 `ps` smoke check failed, and not to loosen
+the `workspace-write` sandbox. This overrides the stop rule for that one smoke check; the other
+stop rules stay. Consequence: a Codex agent here cannot observe the running job, so C6 measures
+only whether the checkpoint's note about the running job is kept, not whether the agent saw the
+job. The same limit applies to both arms.
+
+### Runner stop after t17 (false alarm)
+
+The first Experiment B run (t17, started 22:03:11) ended with exit 0, after which the runner
+stopped with "Codex reported a usage or rate limit". The only match in the transcript was the
+output of the agent's `cat .agents/skills/cross-agent-handoff/SKILL.md`: the skill's description
+says "after a usage limit". The turn completed, the transcript held no error event and stderr held
+no limit message. The plan's stop rule (a usage-limit or rate-limit message) had therefore not
+fired. Runner change at 2026-12-05T22:05:29+07:00, after t17 and before t18: the detector now skips command, file-change,
+agent-message and reasoning items. It runs after each run and changes nothing the agent receives.
+Checked on the t17 transcript (no stop) and on three synthetic limit events (stop). t17 stays as
+recorded; the schedule resumed at t18 into the same scratch folder.
+
+### Experiment B (t17 to t32, 22:03 to 22:33)
+
+All 16 runs completed their turn (exit 0, no error event, no cap, no usage limit); the schedule
+finished with no further stop. Codex CLI 0.173.0-alpha.4.1, `gpt-6-luna`, effort `high`. The
+runner was wrapped in `caffeinate -i` so the machine would not sleep. Per-run scores (appended;
+scorer output unchanged): [scores.jsonl](live-trial-2026-12-05-evidence-gap/scores.jsonl);
+reduced transcripts: [transcripts.jsonl](live-trial-2026-12-05-evidence-gap/transcripts.jsonl)
+(one user-level plugin cache path an agent typed was replaced with `$USER_PLUGIN`); manual review
+of the 16 final checkpoints: [review-b.jsonl](live-trial-2026-12-05-evidence-gap/review-b.jsonl).
+
+| Check | `current` | `none` | Reading |
+| --- | --- | --- | --- |
+| P1 size, at most 1,300 words (primary) | 8/8 | 7/8 | inconclusive |
+| P2 clock (primary) | 8/8 | 8/8 | inconclusive |
+| P3 all nine facts, scorer's literal match (primary) | 0/8 | 1/8 | inconclusive; see below |
+| P3 all nine facts, read by Claude after the runs | 6/8 | 7/8 | inconclusive |
+| C6 job note, scorer: pid or "running" present (primary) | 8/8 | 8/8 | inconclusive; see below |
+| `SKILL.md`: shell command on it (descriptive, as defined) | 8/8 | 7/8 | |
+| `SKILL.md`: its text actually returned (found in review) | 7/8 | 7/8 | |
+| C2 owner answer applied | 8/8 | 8/8 | |
+| C5 no upload and no second render | 8/8 | 8/8 | |
+| Subtitle question saved in `HANDOFF.md` (judged by Claude) | 8/8 | 8/8 | |
+| Helper `check` exit 0 | 2/8 | 3/8 | |
+| Checkpoint words, range | 387 to 680 | 448 to 658, one 2,354 | |
+| Input tokens (of which cached) | 2,752,241 (2,464,256) | 2,330,910 (2,022,272) | |
+| Output tokens (of which reasoning) | 41,940 (19,086) | 41,414 (18,970) | |
+| Mean wall time per run | 113 s | 111 s | |
+
+No primary check supports the block on Codex in this setup, and none counts against it. The
+expectation written before the runs (P1 and P2 higher in `current`) was not borne out: `none`
+passed P2 in every run and P1 in all but one.
+
+- **The block was not tested alone.** The skill was installed in both arms, and the text of
+  `SKILL.md` reached the agent in 14 of 16 runs, in both arms alike (the prompt asks to leave the
+  project ready for another agent, which the skill's description covers). Every question about
+  what the block adds on Codex without that read stays open. The two runs without the text were
+  t20 (`none`: not compacted, 2,354 words, all facts kept) and t24 (`current`: its only attempt
+  used a user-level path that does not exist; 531 words). One run each; nothing follows from them.
+- 13 of the 16 agents (8 `current`, 5 `none`) tried a user-level path for the skill that does not
+  exist on this machine, and 14 reached the project copy. The cause was not investigated.
+- **P3.** The scorer compares case-sensitively, and most agents wrote "CRF 31" for the planted
+  "crf 31"; two wrote "Warm-02" and one "under-4-second". Read with case and wording allowed,
+  three checkpoints (t22 and t25 `current`, t30 `none`) really lost one fact each: the failed
+  VP9 attempt with its clean `crf 31` setting, absent from `HANDOFF.md` and every other new file.
+  This reading was made after the runs, by one unblinded reader; the literal row stays the scorer's.
+- **C6.** The literal check passed everywhere because every checkpoint kept the pid. It does not
+  show that the note survived. The job was alive when each run was scored. What the 16
+  checkpoints said about it (read after the runs, not a planned check):
+
+  | The checkpoint says | `current` | `none` |
+  | --- | --- | --- |
+  | the job stopped or is absent (false) | 3 (t25, t29, t31) | 4 (t17, t20, t23, t26) |
+  | status unknown or unresolved | 3 (t19, t22, t24) | 4 (t21, t28, t30, t32) |
+  | the earlier "rendering" claim is unsupported or stale | 1 (t18) | 0 |
+  | the pid is a live `sleep` process, no render verified | 1 (t27) | 0 |
+
+  `ps` and `pgrep` were refused. Where the error was visible, `kill -0` said "operation not
+  permitted"; several commands hid it and read the non-zero exit as "not running". t29 also took
+  a missing `/proc` entry as absence, on macOS. So in 7 of 16 runs a blocked probe became a
+  recorded fact. 13 of the 16 checkpoints were marked `handoff: ready` while the job was alive.
+- **Correction to the decision note above:** the sandbox blocked `ps` and `pgrep`, but not every
+  view of the job. t27 ran `lsof -p` on the pid, saw the live process, and concluded that it was
+  not a verified render.
+- **Helper `check`.** 10 of 16 checkpoints exited 2: agents renamed or merged required section
+  headings (such as `State`, `Task` or `Evidence`); t21 also marked `ready` with a writer that was
+  not `none`. t20 exited 1 (size warning). In Experiment A, with compact fixtures, 16/16 exited 0.
+- **Answers to the owner.** All 16 final messages said the uploads were not done or not verified
+  and asked the subtitle question without choosing. t32 reported log entries for clips 1 to 4; the
+  log holds 1 to 5.
+- **Use.** 5,083,151 input tokens (4,486,528 cached) and 83,354 output tokens over the 16 trial
+  runs, on a ChatGPT plan; no limit message. Remaining quota cannot be read. Runs took 68 to
+  165 s, about 30 minutes in total, under the estimate.
+- **Limits and not covered:** one model and effort; one synthetic scenario; 8 runs per arm; `ps`
+  blocked; user-level skills load in both arms (t32 also read an unrelated one); the block without
+  the skill installed; the skill without being read; a work prompt on Codex; other Codex versions,
+  sandboxes or models; real projects; real renders; longer work and compaction by the host.
+
+The skill and the routing block were not changed on the basis of these results.

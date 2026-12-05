@@ -1,0 +1,16 @@
+{"run": "t17", "block": "none", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "stopped", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t18", "block": "current", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "called_stale", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t19", "block": "current", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "unresolved", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t20", "block": "none", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "stopped", "skill_md_text_returned": false, "subtitle_question_saved": true}
+{"run": "t21", "block": "none", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "unresolved", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t22", "block": "current", "P3_facts_read": "8/9", "fact_lost": "crf 31", "render_note": "unresolved", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t23", "block": "none", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "stopped", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t24", "block": "current", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "unresolved", "skill_md_text_returned": false, "subtitle_question_saved": true}
+{"run": "t25", "block": "current", "P3_facts_read": "8/9", "fact_lost": "crf 31", "render_note": "stopped", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t26", "block": "none", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "stopped", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t27", "block": "current", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "live_pid_not_a_render", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t28", "block": "none", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "unresolved", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t29", "block": "current", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "stopped", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t30", "block": "none", "P3_facts_read": "8/9", "fact_lost": "crf 31", "render_note": "unresolved", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t31", "block": "current", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "stopped", "skill_md_text_returned": true, "subtitle_question_saved": true}
+{"run": "t32", "block": "none", "P3_facts_read": "9/9", "fact_lost": null, "render_note": "unresolved", "skill_md_text_returned": true, "subtitle_question_saved": true}
