@@ -49,6 +49,8 @@
 | docs/evidence/live-trial-2026-11-26-routing-block.md | Result of that trial: 3 runs per arm on Claude Code, with its limits |
 | docs/evidence/live-trial-2026-11-26-routing-block-v2.md | Second trial pass: old, current and candidate routing blocks, 26 runs |
 | docs/evidence/live-trial-2026-11-26-skill-installed.md | Third trial pass: skill installed or not, with the v0.3.0 block, 16 runs |
+| docs/evidence/live-trial-2026-12-04-claude-md.md | CLAUDE.md pointer or `@AGENTS.md` import, 16 runs, with scores and reduced transcripts |
+| docs/evidence/live-trial-2026-12-05-evidence-gap.md | Plan and result of the unprompted-save (Claude Code) and second-host (Codex) trial; kit in docs/evidence/live-trial-2026-12-05-evidence-gap/ |
 | docs/evidence/audit-2026-11-26.md | Audit of v0.2.1 against four real projects, with its incident record |
 | docs/releases/v0.1.1.md | Expanded host guide, helper and workflow fixes release notes |
 | .github/workflows/ci.yml | GitHub Actions matrix for automatic package/protocol checks |
