@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-05T22:37:06+07:00
+- updated_at: 2026-12-05T22:38:03+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -49,6 +49,7 @@ Writers / operations: none running (Experiment B runner finished 22:33; no fake 
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
+- 2026-12-05 (before PR #4): 106 tests OK, `git diff --check` clean, privacy scan of unpushed commits clean; session scratch path replaced by `$SCRATCH` in two unpushed commits before the first push.
 - 2026-12-05: v0.3.2 release checks (Package checks 9/9 on main and tag, publish run 47492881517, Latest, notes match), 106 tests on the PR #1 branch, Antigravity CLI 1.5.24 `systemMessage` probes, Python 3.15.2 runner builds: details in docs/validation.md.
 - 2026-12-04: PR #26 (`@AGENTS.md` import, nested AGENTS.md fix 22e25f3, Codex review P2 reproduced on Claude Code 2.1.319) and the pointer/import trial (8/8 both arms on size, clock 8/8 vs 7/8, facts 8/8): docs/validation.md and docs/evidence/live-trial-2026-12-04-claude-md.md.
 - Live: Claude Code 2.1.318 ran the SessionStart and Stop hooks and the model quoted the
@@ -58,7 +59,7 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Push branch docs/evidence-gap-trial, open the PR, report CI, STOP before merge. Open for the maintainer: merge; the routing block in their other project (waits for a go-ahead); shared Git module (F35, F16). Possible later, not started: a blocked process probe was recorded as "stopped" in the Codex runs. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+PR #4 (https://github.com/kristianrolando/cross-agent-handoff/pull/4) is open from docs/evidence-gap-trial; check its CI on GitHub. STOP: merge waits for the maintainer. Also open for the maintainer: the routing block in their other project (waits for a go-ahead); shared Git module (F35, F16). Possible later, not started: a blocked process probe was recorded as "stopped" in the Codex runs. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
 - 2026-12-05, Claude Code: ran and recorded Experiment B (Codex).
