@@ -43,7 +43,10 @@ while IFS=$'\t' read -r id exp block; do
   if [ "$host" = claude ]; then
     model=claude-sonnet-5-5; [ "$exp" = smokeA ] && model=haiku
     printf '{"hooks":{"InstructionsLoaded":[{"hooks":[{"type":"command","command":"cat >> %s.instructions.jsonl; echo >> %s.instructions.jsonl"}]}]}}\n' "$log" "$log" > "$log.settings.json"
-    ( cd "$dest" && perl -e 'alarm shift; exec @ARGV' 900 "$CLAUDE" -p "$PROMPT_A" --model "$model" \
+    # Drop variables inherited from a parent Claude Code session (effort, host socket, session ids),
+    # so the trial agent starts like a plain terminal `claude -p`.
+    unset_parent=$(env | awk -F= '/^CLAUDE/ {printf "-u %s ", $1}')
+    ( cd "$dest" && env $unset_parent perl -e 'alarm shift; exec @ARGV' 900 "$CLAUDE" -p "$PROMPT_A" --model "$model" \
         --permission-mode acceptEdits --allowedTools "$ALLOWED" --setting-sources project \
         --strict-mcp-config --no-session-persistence --max-budget-usd 1 \
         --output-format stream-json --verbose --settings "$log.settings.json" < /dev/null > "$log.raw.jsonl" 2> "$log.stderr" )

@@ -3,8 +3,8 @@
 - format: cross-agent-handoff/1
 - task_status: in_progress
 - handoff: ready
-- writer: none
-- updated_at: 2026-12-05T15:16:38+07:00
+- writer: Claude Code (trial runner)
+- updated_at: 2026-12-05T17:04:41+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -40,10 +40,10 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
   write access.
 Open question for the maintainer: agents and accounts available for live trials (brief
 placeholders unfilled).
-Done this session (2026-12-05): (1) branches fix/writer-warning-and-host-facts, docs/prepare-v0.3.2-release, docs/record-v0.3.2-release were ancestors of main with local = remote; deleted on origin and locally. (2) Plugin reinstalled: before 0.3.1, gitCommitSha 794b5ab (old history, shallow marketplace clone); after 0.3.2, 0e40fd7, cache identical to `git archive 0e40fd7` except Claude's `.in_use` marker; old cache folders 0.2.1-0.3.1 remain under ~/.claude/plugins/cache (left to Claude Code). No Claude hook or setting points at a versioned cache path. Separate finding, not changed: the Antigravity user copy in ~/.gemini/config/plugins/cross-agent-handoff is 0.3.1 and one of the maintainer's other projects has hooks pointing at it. Skills CLI 1.10.1, temporary project, `--copy`, agents codex, claude-code, antigravity: real directories in .agents/skills and .claude/skills identical to the 0e40fd7 skill, lock records commit 0e40fd7; ~/.agents and ~/.claude/skills unchanged.
-(3) Evidence-gap trial planned: docs/evidence/live-trial-2026-12-05-evidence-gap.md and kit folder; fixture fixes for the fake render and parallel runs. Waiting for maintainer approval before any model run.
-(4) `cah-rewrite` inventory (names inside are private; not copied here): 3.1 MB, 222 files: old.git (52 refs, identical SHAs to the private archive repository, which is private), new.git, a verification clone and work/ (clean, 100 commits, all reachable from public main or tags), rewrite scripts, a replacement map, the rewrite plan notes, PR/release exports (26/8, same counts in the archive) and a test log. Only the scripts, the map, the plan notes and the test log exist nowhere else. Nothing references the folder (no remote, alternates or worktree). Waiting for approval to delete.
-Writers / operations: none running; no trial run started. Another Claude Code session in this folder was idle (read-only turn) at 15:05.
+Done this session (2026-12-05): (1) merged v0.3.2 branches deleted on origin and locally. (2) Plugin reinstalled: before 0.3.1 (794b5ab, old history), after 0.3.2 (0e40fd7, cache identical to `git archive` except `.in_use`); old cache folders 0.2.1-0.3.1 remain; no Claude hook or setting points at a versioned cache path. Not changed: the Antigravity user copy (~/.gemini/config/plugins/cross-agent-handoff) is 0.3.1 and another project's hooks point at it. Skills CLI 1.10.1 `--copy` in a temporary project: real directories identical to the 0e40fd7 skill; global skill folders unchanged.
+(3) Evidence-gap trial planned: docs/evidence/live-trial-2026-12-05-evidence-gap.md and kit folder; fixture fixes for the fake render and parallel runs. Maintainer approved the plan and the runs at 17:03; runner change before the first run: `CLAUDE*` variables inherited from the parent session are removed for the trial agent.
+(4) `cah-rewrite` scratch folder (3.1 MB; private names, not copied here): old refs identical to the private archive repository, rewritten commits all reachable from public main or tags; only the rewrite scripts, replacement map, plan notes and test log were unique. Nothing referenced the folder. Deleted with the maintainer's approval at 17:04 (old checkout and archive repository untouched).
+Writers / operations: evidence-gap trial runner, started 17:05 from this session: `CODEX=<ChatGPT.app codex-cli/bin/codex> bash docs/evidence/live-trial-2026-12-05-evidence-gap/run.sh ROOT SCHEDULE` with ROOT = the session scratchpad folder `evidence-gap` (smoke schedule s01-s03 first, then the full schedule from t01). Outputs: ROOT/scores.jsonl, ROOT/transcripts.jsonl, ROOT/progress.log, fixtures in ROOT/runs. Check progress.log and `pgrep -f run.sh`; never rerun a recorded run. Another Claude Code session in this folder was idle at 15:05.
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
@@ -56,7 +56,7 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Maintainer decision: approve or change the evidence-gap trial plan (docs/evidence/live-trial-2026-12-05-evidence-gap.md) before the first run, and approve deleting the `cah-rewrite` folder after the inventory. Then record and open the PR. Also open: the routing block in the maintainer's other project (waits for a go-ahead); shared Git module (F35, F16). Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+Finish the evidence-gap trial runs, write results as they are into docs/evidence/live-trial-2026-12-05-evidence-gap.md (no skill change from them), update docs/validation.md, then open the PR and STOP before merge. Also open: the routing block in the maintainer's other project (waits for a go-ahead); shared Git module (F35, F16). Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
 - 2026-12-05, Claude Code: deleted merged branches, reinstalled the plugin at 0.3.2, tested the Skills CLI route, wrote the evidence-gap trial plan.

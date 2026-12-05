@@ -57,7 +57,9 @@ gave 2/3 for a scripted run that skipped one save; the reducer replaced paths.
   `--setting-sources project --strict-mcp-config --no-session-persistence` (keeps the user-level
   plugin copy of this skill out), `--max-budget-usd 1`, `--output-format stream-json --verbose`
   as the transcript, and `--settings` with an `InstructionsLoaded` logging hook outside the fixture.
-  `--disable-slash-commands` is not used, so the project skill can load.
+  `--disable-slash-commands` is not used, so the project skill can load. Environment variables
+  starting with `CLAUDE` (inherited when the runner is started from a Claude Code session, such as
+  its effort and session ids) are removed for the trial agent; added before the first run.
 
 | Check | Pass when |
 | --- | --- |
