@@ -3,7 +3,10 @@
 Versions follow the Claude plugin manifest and the skill's `VERSION` file. Release notes with
 install commands live in [docs/releases/](docs/releases/).
 
-## Unreleased
+## 0.3.2 (2026-12-05)
+
+Claude Code routing through a `CLAUDE.md` import, a writer check in the changed-files warning,
+escaped inject output (F14) and the current Antigravity inject field.
 
 Changed (guidance):
 - Initialization for Claude Code now adds an `@AGENTS.md` line to the project-root `CLAUDE.md`

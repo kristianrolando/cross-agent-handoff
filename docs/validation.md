@@ -410,3 +410,9 @@ each delivered a planted code that the model repeated. Then this branch's skill 
 checkpoint's Next section and the escaped name of a file containing a newline, and the `Stop`
 hook wrote a snapshot. One run each. Not covered: the Antigravity App and IDE, Windows, trust
 prompts, and older Antigravity versions that may predate `systemMessage`.
+Hosted: [PR #1](https://github.com/kristianrolando/cross-agent-handoff/pull/1) passed all 18
+Package checks jobs (pull-request and push runs; Ubuntu, macOS and Windows; Python 3.9, 3.14 and
+3.15) on head `024cd6a` and was merged as `57a7c03` with the maintainer's approval. The earlier
+cancelled macOS Python 3.9 job of run 47364576941 (`e286b31`) passed when re-run.
+Release preparation: v0.3.2 notes, version 0.3.2 in the plugin manifest and skill `VERSION`,
+CHANGELOG dated 2026-12-05. Tag and publication wait for the maintainer.

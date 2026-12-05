@@ -4,7 +4,7 @@
 - task_status: partial
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-05T13:53:24+07:00
+- updated_at: 2026-12-05T14:01:15+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -15,7 +15,7 @@ Host loading/routing: skills/cross-agent-handoff/references/agents.md.
 Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
-Latest (2026-12-05, maintainer request): recommendations 2, 3 and 6 of the v0.3.1 analysis, then release v0.3.2. Done on branch `fix/writer-warning-and-host-facts`: the changed-files warning asks to check active writers (inject, SKILL.md, hooks.md); inject escapes control characters (F14); Antigravity inject uses `systemMessage` (docs mark `ephemeralMessage` deprecated); host facts rechecked 2026-12-05; CI adds Python 3.15. Merge, release PR, tag and publish each wait for the maintainer's approval. Recommendation 4 is out of scope.
+Latest (2026-12-05, maintainer request): recommendations 2, 3 and 6 of the v0.3.1 analysis, then release v0.3.2. Merged as PR #1 (57a7c03, 2026-12-05T14:00:29+07:00, maintainer approved after 18/18 hosted checks): the changed-files warning asks to check active writers (inject, SKILL.md, hooks.md); inject escapes control characters (F14); Antigravity inject uses `systemMessage` (docs mark `ephemeralMessage` deprecated); host facts rechecked 2026-12-05; CI adds Python 3.15. Release PR prepared on `docs/prepare-v0.3.2-release` (version 0.3.2, docs/releases/v0.3.2.md, CHANGELOG 0.3.2 dated 2026-12-05); merging it, tagging and publishing wait for the maintainer's approval. Recommendation 4 is out of scope.
 Previous (2026-12-04): PR #26 (CLAUDE.md `@AGENTS.md` import, nested AGENTS.md fix) merged as af5eed3; no tag; CHANGELOG Unreleased.
 Maintain the skill. v0.3.1 (four small fixes) is released (2026-11-26; PR #22 6b5fc70, prep PR #24 d941734, tag object 71997e8, publish run 45749303535, Latest). v0.3.0 (compaction, size hints, doctor) is released (2026-11-26; PR #19 7094708, prep PR #20 af5c52f, tag object 9968abe, publish run 45714596537, Latest). v0.2.3 (small fixes) is released (2026-11-26; PR #16 5662150, prep PR #17 c7737aa, tag object 77fd494, publish run 45711238994, Latest). v0.2.1 is released. v0.2.2 (audit fixes) is released (2026-11-26; PR #12 1d63b79, prep PR #13 521d566, tag
 object bd4cdf7, publish run 45705163155, Latest). Checkpoint format is
@@ -57,11 +57,11 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Get the maintainer's approval to merge the PR from `fix/writer-warning-and-host-facts` after hosted CI. Then prepare the v0.3.2 release PR per docs/releasing.md (PR #26 and this change); merging it, tagging and publishing need a second approval. Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags again (one exception: docs/releasing.md).
+Get the maintainer's approval to merge the v0.3.2 release PR, push annotated tag `v0.3.2` on that merge and let the Publish release workflow run. Then verify the release and record it (README badge, docs/releasing.md, docs/validation.md, this file). Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags again (one exception: docs/releasing.md).
 
 ## Recent outcomes
+- 2026-12-05, Claude Code: merged PR #1 on approval; prepared the v0.3.2 release PR.
 - 2026-12-05, Claude Code: writer-check warning, F14 escaping, Antigravity `systemMessage`, host facts and Python 3.15 CI on a branch.
 - 2026-12-04, Claude Code: recorded the PR #26 merge; hosted checks passed on the re-created main.
 - 2026-12-04, Claude Code: prepared the repository re-creation and updated commit references.
 - 2026-12-04, Claude Code: held the PR #26 merge, reproduced the nested-AGENTS.md finding and fixed it locally.
-- 2026-12-04, Claude Code: reviewed the branch, fixed four wording errors, rewrote two lines with a neutral label and pushed for a PR.
