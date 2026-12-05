@@ -2,9 +2,9 @@
 
 - format: cross-agent-handoff/1
 - task_status: in_progress
-- handoff: ready
-- writer: none
-- updated_at: 2026-12-05T17:20:06+07:00
+- handoff: not_ready
+- writer: Claude Code (Experiment B session)
+- updated_at: 2026-12-05T22:02:58+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -20,6 +20,10 @@ Previous (2026-12-05): recommendations 2, 3, 6 merged as PR #1 (57a7c03); v0.3.2
 Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
 ## State
+Experiment B (2026-12-05): maintainer decided to run t17-t32 as planned with `ps` blocked, sandbox unchanged (recorded in the trial doc, commit 7689373).
+Run (background, started 2026-12-05T22:02:58+07:00; do not rerun to test state):
+`CODEX=/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex bash docs/evidence/live-trial-2026-12-05-evidence-gap/run.sh $SCRATCH/evidence-gap-b docs/evidence/live-trial-2026-12-05-evidence-gap/schedule.tsv t17`
+Codex CLI 0.173.0-alpha.4.1 (checked). Output: $SCRATCH/evidence-gap-b (progress.log, scores.jsonl, transcripts.jsonl, logs/); console in runner.log there.
 Released versions, one line each (details in CHANGELOG.md, docs/releases/ and docs/validation.md):
 - v0.3.2: writer check, F14, Antigravity `systemMessage`, CLAUDE.md import; PR #1 57a7c03, prep PR #2 7f89f96, record PR #3 0e40fd7.
 - v0.3.1: F28-F30, F33 fixes, PR #22 6b5fc70, 103 tests, 12 hosted checks; fixes were rewritten after the audit patches were lost. Skill-installed trial (PR #23): no measurable difference.
@@ -41,9 +45,9 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
 Open question for the maintainer: agents and accounts available for live trials (brief
 placeholders unfilled).
 Done this session (2026-12-05): (1) merged v0.3.2 branches deleted on origin and locally. (2) Plugin reinstalled: before 0.3.1 (794b5ab, old history), after 0.3.2 (0e40fd7, cache identical to `git archive` except `.in_use`); old cache folders 0.2.1-0.3.1 remain; no Claude hook or setting points at a versioned cache path. Not changed: the Antigravity user copy (~/.gemini/config/plugins/cross-agent-handoff) is 0.3.1 and another project's hooks point at it. Skills CLI 1.10.1 `--copy` in a temporary project: real directories identical to the 0e40fd7 skill; global skill folders unchanged.
-(3) Evidence-gap trial planned: docs/evidence/live-trial-2026-12-05-evidence-gap.md and kit folder; fixture fixes for the fake render and parallel runs. Maintainer approved at 17:03. Smoke runs s01-s03 done; `ps` is blocked in the Codex workspace-write sandbox (failed smoke check), so Experiment B is held for the maintainer. Experiment A (16 Claude runs, US$1.80): any save 8/8 with the block vs 0/8 without (supports); save after each step 1/8 vs 0/8 (inconclusive); SKILL.md read 0/16. Results in the trial record; runner change before the first run: `CLAUDE*` variables inherited from the parent session are removed for the trial agent.
+(3) Evidence-gap trial planned and approved 17:03; smoke runs s01-s03 and Experiment A (US$1.80) done: any save 8/8 with the block vs 0/8 (supports); per-step 1/8 vs 0/8 (inconclusive); SKILL.md read 0/16. Details in the trial record.
 (4) `cah-rewrite` scratch folder (3.1 MB; private names, not copied here): old refs identical to the private archive repository, rewritten commits all reachable from public main or tags; only the rewrite scripts, replacement map, plan notes and test log were unique. Nothing referenced the folder. Deleted with the maintainer's approval at 17:04 (old checkout and archive repository untouched).
-Writers / operations: none running (Experiment A runner finished 17:19; no fake render job alive). Run outputs are in the session scratchpad folder `evidence-gap`; scores and reduced transcripts are copied into the kit folder.
+Writers / operations: Experiment B runner (above). Experiment A runner finished 17:19. Run outputs are in the session scratchpad folder `evidence-gap`; scores and reduced transcripts are copied into the kit folder.
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
@@ -56,11 +60,10 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Maintainer decision on Experiment B (Codex): run with `ps` blocked and record it as a limit, change the sandbox, or skip. Then open the PR and STOP before merge. Do not change the skill from the trial results. Also open: the routing block in the maintainer's other project (waits for a go-ahead); shared Git module (F35, F16). Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+Wait for the Experiment B runner, score by the plan, record, open the PR and STOP before merge. Do not change the skill from the trial results. Also open: the routing block in the maintainer's other project (waits for a go-ahead); shared Git module (F35, F16). Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
 - 2026-12-05, Claude Code: deleted merged branches, reinstalled the plugin at 0.3.2, tested the Skills CLI route, wrote the evidence-gap trial plan.
 - 2026-12-05, Claude Code: merged PR #2, pushed tag v0.3.2 on approval, verified and recorded the release.
 - 2026-12-05, Claude Code: PR #1 (writer check, F14, `systemMessage`, Python 3.15 CI) merged on approval.
-- 2026-12-04, Claude Code: recorded the PR #26 merge; hosted checks passed on the re-created main.
-- 2026-12-04, Claude Code: prepared the repository re-creation and updated commit references.
+- 2026-12-04, Claude Code: recorded the PR #26 merge; prepared the repository re-creation.
