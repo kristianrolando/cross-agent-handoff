@@ -1,10 +1,10 @@
 # Project handoff
 
 - format: cross-agent-handoff/1
-- task_status: partial
+- task_status: done
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-05T14:01:15+07:00
+- updated_at: 2026-12-05T14:14:44+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -15,9 +15,9 @@ Host loading/routing: skills/cross-agent-handoff/references/agents.md.
 Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
-Latest (2026-12-05, maintainer request): recommendations 2, 3 and 6 of the v0.3.1 analysis, then release v0.3.2. Merged as PR #1 (57a7c03, 2026-12-05T14:00:29+07:00, maintainer approved after 18/18 hosted checks): the changed-files warning asks to check active writers (inject, SKILL.md, hooks.md); inject escapes control characters (F14); Antigravity inject uses `systemMessage` (docs mark `ephemeralMessage` deprecated); host facts rechecked 2026-12-05; CI adds Python 3.15. Release PR prepared on `docs/prepare-v0.3.2-release` (version 0.3.2, docs/releases/v0.3.2.md, CHANGELOG 0.3.2 dated 2026-12-05); merging it, tagging and publishing wait for the maintainer's approval. Recommendation 4 is out of scope.
+Latest (2026-12-05, maintainer request): recommendations 2, 3 and 6 of the v0.3.1 analysis, then release v0.3.2. Merged as PR #1 (57a7c03, 2026-12-05T14:00:29+07:00, maintainer approved after 18/18 hosted checks): the changed-files warning asks to check active writers (inject, SKILL.md, hooks.md); inject escapes control characters (F14); Antigravity inject uses `systemMessage` (docs mark `ephemeralMessage` deprecated); host facts rechecked 2026-12-05; CI adds Python 3.15. v0.3.2 is released (2026-12-05, maintainer approved; prep PR #2 7f89f96, tag object e06f3f8, publish run 47492881517, Latest). Recommendation 4 is out of scope.
 Previous (2026-12-04): PR #26 (CLAUDE.md `@AGENTS.md` import, nested AGENTS.md fix) merged as af5eed3; no tag; CHANGELOG Unreleased.
-Maintain the skill. v0.3.1 (four small fixes) is released (2026-11-26; PR #22 6b5fc70, prep PR #24 d941734, tag object 71997e8, publish run 45749303535, Latest). v0.3.0 (compaction, size hints, doctor) is released (2026-11-26; PR #19 7094708, prep PR #20 af5c52f, tag object 9968abe, publish run 45714596537, Latest). v0.2.3 (small fixes) is released (2026-11-26; PR #16 5662150, prep PR #17 c7737aa, tag object 77fd494, publish run 45711238994, Latest). v0.2.1 is released. v0.2.2 (audit fixes) is released (2026-11-26; PR #12 1d63b79, prep PR #13 521d566, tag
+Maintain the skill. v0.3.2 (CLAUDE.md import, writer check, F14, Antigravity systemMessage) is released (see Latest above). v0.3.1 (four small fixes) is released (2026-11-26; PR #22 6b5fc70, prep PR #24 d941734, tag object 71997e8, publish run 45749303535, Latest). v0.3.0 (compaction, size hints, doctor) is released (2026-11-26; PR #19 7094708, prep PR #20 af5c52f, tag object 9968abe, publish run 45714596537, Latest). v0.2.3 (small fixes) is released (2026-11-26; PR #16 5662150, prep PR #17 c7737aa, tag object 77fd494, publish run 45711238994, Latest). v0.2.1 is released. v0.2.2 (audit fixes) is released (2026-11-26; PR #12 1d63b79, prep PR #13 521d566, tag
 object bd4cdf7, publish run 45705163155, Latest). Checkpoint format is
 unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
@@ -45,6 +45,7 @@ Writers / operations: none running. The 2026-12-05 Antigravity probes ran in tem
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words (unchanged by the 2026-12-05 edit), so the next addition needs compaction; the trial fixture's fake render starts seconds before a run while the checkpoint says 2026-11-20, and parallel runs see each other's jobs, which confounds C6; Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
+- 2026-12-05 release v0.3.2: Package checks 9/9 on main (run 47492862764) and on the tag (run 47492881495); publish run 47492881517 succeeded; release Latest, not draft, no assets, body matches docs/releases/v0.3.2.md. Details: docs/validation.md.
 - 2026-12-05 on `fix/writer-warning-and-host-facts`: 106 tests OK (macOS, Python 3.15.2); `git diff --check` clean. Antigravity CLI 1.5.24, temporary projects, one run each: `systemMessage` and `ephemeralMessage` probes both reached the model; this branch's installed inject delivered the Next-section code and an escaped newline file name; Stop wrote a snapshot; ~/.gemini/config unchanged. Python 3.15.2 builds exist for all runner OSes in actions/python-versions. Re-run of the cancelled macOS 3.9 job in run 47364576941 (e286b31) succeeded. Details: docs/validation.md.
 - 2026-12-04 PR #26 merge: the PR head had 12/12 hosted checks passed; merge commit af5eed3 has the same tree as that head (20993fd), and "Package checks" on the merge push succeeded in the former repository. On the re-created main e06cb86: 104 tests OK locally (macOS, Python 3.15.2); "Package checks" run 47340918906 passed 6/6 jobs. An earlier dispatch (47336671861) stayed queued and GitHub refused to cancel it.
 - 2026-12-04 PR #26: 12/12 hosted checks passed on 246a81c. Before merging, a Codex review comment (P2, on 366ee13) was found: a new root `CLAUDE.md` drops nested `AGENTS.md`. Reproduced on Claude Code 2.1.319 (`haiku`, one run per layout, about US$0.01); a `CLAUDE.md` import beside the nested file restored it. Fixed in 22e25f3 with 104 tests OK.
@@ -57,11 +58,11 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-Get the maintainer's approval to merge the v0.3.2 release PR, push annotated tag `v0.3.2` on that merge and let the Publish release workflow run. Then verify the release and record it (README badge, docs/releasing.md, docs/validation.md, this file). Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.1 tags again (one exception: docs/releasing.md).
+No step is required for v0.3.2. If this record is not yet on origin/main, pushing it waits for the maintainer's request. Also open: the routing block in the maintainer's other project (waits for a go-ahead). Later: a second host for the routing-block trial, shared Git module (F35, F16). Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
+- 2026-12-05, Claude Code: merged PR #2, pushed tag v0.3.2 on approval, verified and recorded the release.
 - 2026-12-05, Claude Code: merged PR #1 on approval; prepared the v0.3.2 release PR.
 - 2026-12-05, Claude Code: writer-check warning, F14 escaping, Antigravity `systemMessage`, host facts and Python 3.15 CI on a branch.
 - 2026-12-04, Claude Code: recorded the PR #26 merge; hosted checks passed on the re-created main.
 - 2026-12-04, Claude Code: prepared the repository re-creation and updated commit references.
-- 2026-12-04, Claude Code: held the PR #26 merge, reproduced the nested-AGENTS.md finding and fixed it locally.
