@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-05T22:38:03+07:00
+- updated_at: 2026-12-06T14:17:06+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -15,8 +15,8 @@ Host loading/routing: skills/cross-agent-handoff/references/agents.md.
 Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
-Latest (2026-12-05 evening, maintainer request): run Experiment B (t17-t32) as planned with `ps` blocked and the sandbox unchanged; score and record as found; do not change the skill or routing block from it; test, privacy scan, push, PR with the owner account, report CI; STOP before merge. No tag, release, force push, auto-merge, global settings or other projects.
-Earlier today (done): merged v0.3.2 branches deleted, plugin reinstalled, evidence-gap plan and Experiment A, `cah-rewrite` inventory and approved deletion.
+Latest (2026-12-06, maintainer request): handle the Codex review finding on PR #4 (watcher order inside one poll could undercount W1): verify, fix with tests, re-score Experiment A from the raw logs, record old and new scores, push, reply, report CI; STOP before merge. No skill or routing-block change, tag, release, force push, auto-merge or global settings.
+Earlier (2026-12-05): Experiment B run and recorded; v0.3.2 branches deleted, plugin reinstalled, evidence-gap plan and Experiment A, `cah-rewrite` scratch folder deleted with approval.
 Previous (2026-12-05): recommendations 2, 3, 6 merged as PR #1 (57a7c03); v0.3.2 released (prep PR #2 7f89f96, tag object e06f3f8, publish run 47492881517); release record merged as PR #3 (0e40fd7, Package checks run 47495915579 passed on main).
 Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
@@ -42,13 +42,13 @@ Decisions (maintainer approved 2026-11-08; read conservatively):
   write access.
 Open question for the maintainer: agents and accounts available for live trials (brief
 placeholders unfilled).
-Done this session (2026-12-05): (1) merged v0.3.2 branches deleted on origin and locally. (2) Plugin reinstalled: before 0.3.1 (794b5ab, old history), after 0.3.2 (0e40fd7, cache identical to `git archive` except `.in_use`); old cache folders 0.2.1-0.3.1 remain; no Claude hook or setting points at a versioned cache path. Not changed: the Antigravity user copy (~/.gemini/config/plugins/cross-agent-handoff) is 0.3.1 and another project's hooks point at it. Skills CLI 1.10.1 `--copy` in a temporary project: real directories identical to the 0e40fd7 skill; global skill folders unchanged.
-(3) Evidence-gap plan approved 17:03; Experiment A (US$1.80): any save 8/8 with the block vs 0/8 (supports); per-step 1/8 vs 0/8 (inconclusive); SKILL.md read 0/16.
-(4) `cah-rewrite` scratch folder (3.1 MB; private names, not copied here): old refs identical to the private archive repository, rewritten commits all reachable from public main or tags; only the rewrite scripts, replacement map, plan notes and test log were unique. Nothing referenced the folder. Deleted with the maintainer's approval at 17:04 (old checkout and archive repository untouched).
+Done 2026-12-05: merged v0.3.2 branches deleted; plugin reinstalled at 0.3.2 (the Antigravity user copy ~/.gemini/config/plugins/cross-agent-handoff stays 0.3.1; another project's hooks point at it); Skills CLI 1.10.1 `--copy` route checked in a temporary project; evidence-gap plan approved; Experiment A (US$1.80): any save 8/8 vs 0/8 (supports), per-step 1/8 vs 0/8 (inconclusive), SKILL.md read 0/16; `cah-rewrite` scratch folder deleted with approval.
+Done 2026-12-06: Codex P2 on PR #4 verified (a real watcher run scored W1 2/3 for a true 3/3) and fixed (file modification time, `tests/test_trial_watch.py`, 110 tests). Experiment A re-scored from the 16 raw logs (all present, equal to scores.jsonl): W1 unchanged, 1/8 vs 0/8, inconclusive; no run had a save and a note in one poll (closest 0.205 s). Record: trial record, last section.
 Writers / operations: none running (Experiment B runner finished 22:33; no fake render job alive).
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
+- 2026-12-06: 110 tests OK, `git diff --check` clean, privacy scan clean (details in the final PR comment).
 - 2026-12-05 (before PR #4): 106 tests OK, `git diff --check` clean, privacy scan of unpushed commits clean; session scratch path replaced by `$SCRATCH` in two unpushed commits before the first push.
 - 2026-12-05: v0.3.2 release checks (Package checks 9/9 on main and tag, publish run 47492881517, Latest, notes match), 106 tests on the PR #1 branch, Antigravity CLI 1.5.24 `systemMessage` probes, Python 3.15.2 runner builds: details in docs/validation.md.
 - 2026-12-04: PR #26 (`@AGENTS.md` import, nested AGENTS.md fix 22e25f3, Codex review P2 reproduced on Claude Code 2.1.319) and the pointer/import trial (8/8 both arms on size, clock 8/8 vs 7/8, facts 8/8): docs/validation.md and docs/evidence/live-trial-2026-12-04-claude-md.md.
@@ -59,9 +59,10 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-PR #4 (https://github.com/kristianrolando/cross-agent-handoff/pull/4) is open from docs/evidence-gap-trial; check its CI on GitHub. STOP: merge waits for the maintainer. Also open for the maintainer: the routing block in their other project (waits for a go-ahead); shared Git module (F35, F16). Possible later, not started: a blocked process probe was recorded as "stopped" in the Codex runs. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+PR #4 (https://github.com/kristianrolando/cross-agent-handoff/pull/4) is open from docs/evidence-gap-trial with the watcher-order fix; read its CI on GitHub. STOP: merge waits for the maintainer. Also open for the maintainer: the routing block in their other project (waits for a go-ahead); shared Git module (F35, F16). Possible later, not started: a blocked process probe was recorded as "stopped" in the Codex runs. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
+- 2026-12-06, Claude Code: fixed the watcher event-order finding on PR #4 and re-scored Experiment A (W1 unchanged).
 - 2026-12-05, Claude Code: ran and recorded Experiment B (Codex).
 - 2026-12-05, Claude Code: deleted merged branches, reinstalled the plugin at 0.3.2, tested the Skills CLI route, wrote the evidence-gap trial plan.
 - 2026-12-05, Claude Code: merged PR #2, pushed tag v0.3.2 on approval, verified and recorded the release.

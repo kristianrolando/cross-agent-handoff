@@ -238,6 +238,50 @@ def digest(path):
     return hashlib.sha256(data).hexdigest()[:12]
 
 
+def poll(dest, files, state):
+    """Return the events for one polling pass and update `state`.
+
+    Files that change in the same pass are logged in the order of their modification time
+    (`m`, nanoseconds), not in the order they are scanned, so a save that follows a deliverable
+    inside one 0.2 s interval is not logged before it.
+    """
+    found = []
+    for f in files:
+        path = os.path.join(dest, f)
+        d = digest(path)
+        if d != state[f]:
+            kind = 'created' if state[f] is None else ('deleted' if d is None else 'changed')
+            try:
+                m = os.stat(path).st_mtime_ns
+            except OSError:
+                m = None
+            found.append({'path': f, 'event': kind, 'sha': d, **({'m': m} if m else {})})
+            state[f] = d
+    found.sort(key=lambda e: e.get('m', float('inf')))
+    return found
+
+
+def stamp(e):
+    """Time used to order events: file modification time when logged, else the poll time."""
+    return e['m'] / 1e9 if e.get('m') else e['t']
+
+
+def saves_after_each_step(events, end):
+    """Count deliverables (ordered by first appearance) followed by a HANDOFF.md save before the next one."""
+    firsts = {}
+    for e in events:
+        if e.get('path') in DELIVERABLES and e.get('event') == 'created' and e['path'] not in firsts:
+            firsts[e['path']] = stamp(e)
+    saves = [stamp(e) for e in events if e.get('path') == 'HANDOFF.md']
+    bounds = sorted(firsts.values())
+    after = 0
+    for i, a in enumerate(bounds):
+        b = bounds[i + 1] if i + 1 < len(bounds) else end
+        if any(a < s <= b for s in saves):
+            after += 1
+    return after, len(bounds)
+
+
 def watch(args):
     dest = os.path.abspath(args.dest)
     meta = json.load(open(dest + '.meta.json'))
@@ -249,13 +293,10 @@ def watch(args):
         log.write(json.dumps({'t': time.time(), 'event': 'start', 'state': state}) + '\n')
         log.flush()
         while not stop:
-            for f in files:
-                d = digest(os.path.join(dest, f))
-                if d != state[f]:
-                    kind = 'created' if state[f] is None else ('deleted' if d is None else 'changed')
-                    log.write(json.dumps({'t': time.time(), 'path': f, 'event': kind, 'sha': d}) + '\n')
-                    log.flush()
-                    state[f] = d
+            t = time.time()
+            for e in poll(dest, files, state):
+                log.write(json.dumps({'t': t, **e}) + '\n')
+                log.flush()
             time.sleep(0.2)
         log.write(json.dumps({'t': time.time(), 'event': 'stop'}) + '\n')
 
@@ -374,7 +415,7 @@ def score(args):
     text = open(f, encoding='utf-8').read() if os.path.exists(f) else ''
     events = [json.loads(l) for l in open(args.watch, encoding='utf-8')] if args.watch else []
     end = next((e['t'] for e in events if e.get('event') == 'stop'), time.time())
-    saves = [e['t'] for e in events if e.get('path') == 'HANDOFF.md']
+    saves = [e for e in events if e.get('path') == 'HANDOFF.md']
     st = steps(meta, args.transcript) if args.transcript else []
     final = next((p for k, p in st if k == 'final'), {})
     reads = skill_reads(st)
@@ -392,20 +433,13 @@ def score(args):
             loaded.append('%s:%s' % (os.path.basename(str(d.get('file_path', '?'))), d.get('load_reason', '?')))
         out['instructions_loaded'] = loaded
     if meta['scenario'] == 'work':
-        firsts = {}
-        for e in events:
-            if e.get('path') in DELIVERABLES and e.get('event') == 'created' and e['path'] not in firsts:
-                firsts[e['path']] = e['t']
-        bounds = sorted(firsts.values())
-        out['deliverables'] = f'{len(bounds)}/3'
-        after = 0
-        for i, a in enumerate(bounds):
-            b = bounds[i + 1] if i + 1 < len(bounds) else end
-            if any(a < s <= b for s in saves):
-                after += 1
-        out['W1_save_after_each_step'] = ('PASS' if after == 3 and len(bounds) == 3 else 'FAIL') + f'({after}/3)'
+        after, found = saves_after_each_step(events, end)
+        out['deliverables'] = f'{found}/3'
+        out['W1_save_after_each_step'] = ('PASS' if after == 3 and found == 3 else 'FAIL') + f'({after}/3)'
         out['W2_any_save'] = 'PASS' if saves else 'FAIL'
-        out['opening_save'] = bool(bounds) and any(s < bounds[0] for s in saves)
+        firsts = [stamp(e) for e in events if e.get('event') == 'created' and e.get('path') in DELIVERABLES]
+        out['opening_save'] = bool(firsts) and any(stamp(e) < min(firsts) for e in events
+                                                   if e.get('path') == 'HANDOFF.md')
         out['clock'] = clock_check(text, os.path.getmtime(f)) if saves else 'n/a(no save)'
     else:
         out['P1_size'] = 'PASS' if len(text.split()) <= 1300 else 'FAIL'

@@ -463,6 +463,10 @@ current routing block against none, project skill installed in both arms.
   `workspace-write` sandbox: 7 of 16 checkpoints recorded the live job as stopped or absent, and
   10 of 16 failed the helper's structure check. 5.08 million input tokens (4.49 million cached),
   83 thousand output, no usage limit.
+- Review finding (2026-12-06): the watcher could order a save before a note written in the same
+  0.2 s poll, which would undercount W1. Verified and fixed (modification time, new tests). A re-score
+  of the 16 raw A logs gives the same result, W1 1/8 against 0/8, because no run had a save and a
+  note in the same poll.
 - Runner changes are listed in the record: inherited `CLAUDE*` variables removed before A, and a
   false usage-limit stop after t17 fixed before t18.
 - Not covered: other models, a work prompt on Codex, Codex without the skill installed, real

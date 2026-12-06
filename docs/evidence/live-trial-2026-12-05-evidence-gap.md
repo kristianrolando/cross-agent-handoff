@@ -281,3 +281,36 @@ passed P2 in every run and P1 in all but one.
   sandboxes or models; real projects; real renders; longer work and compaction by the host.
 
 The skill and the routing block were not changed on the basis of these results.
+
+## Review finding: event order inside one polling interval (2026-12-06)
+
+Codex review of PR #4 (P2, `trial.py`) said that when a deliverable and a `HANDOFF.md` save are seen
+in the same 0.2 s poll, `watch()` stamps each when it logs it and scans `HANDOFF.md` first, so the
+save can look earlier than the deliverable and the W1 check (`a < s <= b`) misses it.
+
+- **Verified, not assumed.** The code did that. A real watcher run in a scratch folder, with a
+  note written and then `HANDOFF.md` saved, three times in a row, logged the save before the note
+  each time (about 0.0002 s earlier) and scored W1 as 2/3 for a true order of 3/3. Experiment B
+  does not use W1.
+- **Fix, recorded 2026-12-06T14:16:55+07:00.** `watch()` now logs a change with the file's modification time
+  (`m`, nanoseconds) and orders changes found in the same poll by it; the scorer orders events
+  by `m` when present (`stamp`) and counts W1 in `saves_after_each_step`. Logs written by the old
+  watcher have no `m` and score exactly as before. New tests: `tests/test_trial_watch.py`.
+- **Experiment A re-scored from the raw watcher logs** (16 trial logs and 3 smoke logs present;
+  every trial log's save count and W1 equal `scores.jsonl`). The old logs hold no
+  `m`, so the true order inside one poll cannot be recovered, but it is not needed: in none of the
+  8 `current` runs with saves did a `HANDOFF.md` event fall in the same poll as a note
+  (closest pair 0.205 s apart, one interval or more). Even a lenient reading, where a save within
+  0.05 s of a note counts as after it, gives the same counts.
+
+| Check | Old: `current` / `none` | New: `current` / `none` | Reading (rule unchanged: difference of 2 or more of 8) |
+| --- | --- | --- | --- |
+| W1 save after each step | 1/8 / 0/8 | 1/8 / 0/8 | inconclusive (difference 1) |
+| W2 any save | 8/8 / 0/8 | 8/8 / 0/8 | supports the block |
+
+- **W1 did not change.** The finding was real for the scorer but did not affect these runs. Only
+  t06 passed (saves between the notes, 3/3); the other seven saving runs scored 1/3 as before.
+- Separate from the finding: in 8 of 16 runs the three notes appeared in one poll (written
+  together), so no save could fall between them. That is agent behavior, not an ordering error.
+- Scores, raw logs and Experiment B were not changed. The skill and the routing block were not
+  changed on the basis of this re-scoring.
