@@ -483,3 +483,17 @@ current routing block against none, project skill installed in both arms.
   all its commits are in main.
 - The raw logs of Experiments A and B were not found afterwards, so the trial can no longer be
   scored again from them ([details](evidence/live-trial-2026-12-05-evidence-gap.md#raw-logs-no-longer-present-2026-12-08)).
+
+## Git output decoding (2026-12-08)
+
+- Tests were committed before the fix (`e374626`) and failed on all nine hosted jobs
+  ([run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/48085957870)): Windows
+  with its own code page (unchanged files reported, commit subject and Git root garbled), macOS
+  with forced ISO 8859-1 and EUC-KR locales (also no resume context), and Linux with a file name
+  that is not UTF-8 (no resume context). The test of escaped output failed everywhere.
+- With the fix, 115 tests pass locally on macOS with Python 3.9.6 and 3.15.2 (one Linux-only test
+  skipped), and the end-to-end probe of the plan no longer reports the unchanged file under any of
+  its three locales. Hosted results for the fixed commit are on the pull request.
+- Checked and not fixed: a name stored decomposed (NFD) is still reported on macOS, the same with
+  the code of main before this change.
+- Not covered: a real Windows machine with a non-Western code page, and a non-UTF-8 Linux locale.

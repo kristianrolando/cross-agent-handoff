@@ -240,9 +240,12 @@ def atomic(path, data):
 
 def git_info(root):
     def run(*args):
-        result = subprocess.run(['git', '-C', str(root), *args], capture_output=True, text=True, timeout=10,
+        result = subprocess.run(['git', '-C', str(root), *args], capture_output=True, timeout=10,
                                 env=dict(os.environ, GIT_OPTIONAL_LOCKS='0'))  # Read-only: no index refresh.
-        return result.stdout.rstrip('\n') if result.returncode == 0 else None
+        if result.returncode != 0:
+            return None
+        # Decoded as paths, not with the locale's encoding as text=True would.
+        return result.stdout.decode(sys.getfilesystemencoding(), 'surrogateescape').rstrip('\n')
     try:
         top = run('rev-parse', '--show-toplevel')
         if top is None:

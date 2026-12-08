@@ -106,14 +106,18 @@ def git(root, *args, timeout=5):
     try:
         result = subprocess.run(['git', '-c', 'core.quotepath=off', '-c', 'diff.autoRefreshIndex=false',
                                  '-C', str(root), *args],
-                                capture_output=True, text=True, timeout=timeout,
+                                capture_output=True, timeout=timeout,
                                 env=dict(os.environ, GIT_OPTIONAL_LOCKS='0'))
     except OSError:
         return None
     except subprocess.TimeoutExpired:  # Large stat-dirty media can take Git longer than this.
         warn('git {} timed out after {} s'.format(args[0], timeout))
         return None
-    return result.stdout if result.returncode == 0 else None
+    # Not text=True: that decodes with the locale's encoding. Decode as os.scandir does, so that
+    # names compare equal; bytes that are no text there survive as surrogates.
+    if result.returncode != 0:
+        return None
+    return result.stdout.decode(sys.getfilesystemencoding(), 'surrogateescape')
 
 
 def git_state(root):
