@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-08T15:13:09+07:00
+- updated_at: 2026-12-08T15:21:05+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -16,12 +16,14 @@ Release history: docs/releasing.md. Roadmap: docs/roadmap/.
 
 ## Task
 Latest (2026-12-08, maintainer request): merge PR #4 and delete its branch; on a new branch record the merge, CI and raw-log status; write two plans without implementing them; check, push, open a PR; STOP before merging that PR. No skill, script or routing-block change, tag, release, force push, auto-merge, global setting or other project.
+Added 2026-12-08: the maintainer approved fixing the Codex P2 finding on PR #5, with push and reply; still STOP before merge.
 Earlier: 2026-12-06 watcher-order finding on PR #4; 2026-12-05 evidence-gap Experiments A and B, v0.3.2 release (PR #1 to #3).
 Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in Indonesian; write code and docs in English.
 
 ## State
 Done 2026-12-08: PR #4 merged (9bc8d0b), Codex P2 thread resolved, Package checks on main 9/9 (run 48016802340), branch docs/evidence-gap-trial deleted locally and on origin.
 Raw logs of Experiments A and B: NOT FOUND (checked 2026-12-08, temporary folders only; backups not searched). Re-scoring from raw logs is not possible unless a copy turns up; scores, reduced transcripts, review-b.jsonl and the kit remain. Details: trial record, last section.
+PR #5 (https://github.com/kristianrolando/cross-agent-handoff/pull/5): CI 18/18 on ea56c7d. Codex P2 verified and fixed: "6 fewer of 16" alone allowed p up to 0.076, so the probe plan now also requires Fisher p < 0.05. No trial has run.
 Plans written, NOT implemented, waiting for the maintainer:
 - docs/roadmap/plan-blocked-process-probe.md: yes, one skill sentence plus compaction, gated on a 32-run Codex trial.
 - docs/roadmap/plan-shared-git-module.md: shared module no; F16 no longer holds; F35 holds (tidiness). New: Git output is decoded with the locale encoding (false warning or no resume context under a forced non-UTF-8 locale on macOS; Windows untested); small fix recommended, test first.
@@ -62,10 +64,10 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-The notes PR from docs/record-pr4-and-plans waits for the maintainer: read its CI on GitHub, do not merge without approval. Then the maintainer decides: (1) the blocked-probe plan, (2) the Git decoding fix, (3) the routing block in their other project. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+PR #5 from docs/record-pr4-and-plans waits for the maintainer: read CI and review comments on its latest head, do not merge without approval. Then the maintainer decides: (1) the blocked-probe plan, (2) the Git decoding fix, (3) the routing block in their other project. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
-- 2026-12-08, Claude Code: merged PR #4 on request, recorded the missing raw logs, wrote two plans.
+- 2026-12-08, Claude Code: merged PR #4 on request, recorded the missing raw logs, wrote two plans (PR #5), fixed its review finding.
 - 2026-12-06, Claude Code: fixed the watcher event-order finding on PR #4 and re-scored Experiment A (W1 unchanged).
 - 2026-12-05, Claude Code: ran and recorded Experiment B (Codex).
 - 2026-12-05, Claude Code: deleted merged branches, reinstalled the plugin at 0.3.2, tested the Skills CLI route, wrote the evidence-gap trial plan.

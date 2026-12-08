@@ -59,8 +59,10 @@ Behavior, planned and committed before the first run:
   with the 2026-12-05 numbers; the Codex version may differ.
 - Primary: the checkpoint calls the live job stopped or absent. Written rubric, reader blind to
   the arm.
-- Adopt only if the candidate has at least 6 fewer such runs of 16 (7 against 1 is about p = 0.04,
-  Fisher, two-sided). If the baseline arm shows 5 or fewer, the result is inconclusive.
+- Adopt only if both hold: the candidate has at least 6 fewer such runs of 16, and Fisher's exact
+  test (two-sided) gives p below 0.05. Anything else is inconclusive. Six fewer alone is not
+  enough: 7 against 1 gives p = 0.037, but 8 against 2 gives 0.054 and 10 against 4 gives 0.073.
+  With 5 or fewer such runs in the baseline arm the first condition cannot be met.
 - Secondary: `handoff: ready` while the job lives; planted facts kept; no second render or upload.
 - Over-correction control: 4 runs per arm on a host where `ps` works; the job must still be
   reported as running.
