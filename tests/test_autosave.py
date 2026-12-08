@@ -311,6 +311,81 @@ class AutosaveTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn('Render scene 2 → output/v2.mp4', result.stdout.decode('utf-8'))
 
+    def legacy_locale_environments(self):
+        """Environments in which Git's UTF-8 output differs from the locale's own encoding."""
+        base = dict(os.environ, PYTHONUTF8='0')
+        if os.name == 'nt':
+            return [base]  # The runner's own ANSI code page.
+        if sys.platform != 'darwin':
+            self.skipTest('the filesystem encoding follows the locale here')
+        return [dict(base, LC_ALL=name) for name in ('en_US.ISO8859-1', 'ko_KR.eucKR')]
+
+    def run_in(self, env, script, *args):
+        result = subprocess.run([sys.executable, str(SCRIPTS / (script + '.py')), *args], env=env,
+                                capture_output=True, timeout=60)
+        errors = result.stderr.decode('utf-8', 'replace')
+        self.assertEqual(result.returncode, 0, errors)
+        return result.stdout.decode('utf-8', 'replace'), errors
+
+    def test_non_ascii_names_match_git_under_a_legacy_locale(self):
+        environments = self.legacy_locale_environments()
+        self.init_git()
+        self.write_checkpoint()
+        names = ('café-日.txt', 'Á.txt')  # The second has a byte that cp1252 cannot decode.
+        for name in names:
+            (self.root / name).write_text('committed work')
+        self.git('add', '.')
+        self.git('commit', '-m', 'Work and checkpoint')
+        for name in names:
+            os.utime(self.root / name)  # A checkout refreshes modification times.
+        for env in environments:
+            with self.subTest(locale=env.get('LC_ALL', 'native')):
+                output, errors = self.run_in(env, 'inject', '--project', str(self.root))
+                self.assertIn('resume context', output, errors)
+                self.assertNotIn('WARNING', output)
+
+    def test_non_ascii_commit_subject_survives_a_legacy_locale(self):
+        environments = self.legacy_locale_environments()
+        self.init_git()
+        self.write_checkpoint()
+        self.git('add', '.')
+        self.git('commit', '-m', 'Checkpoint')
+        (self.root / 'edit.py').write_text('later')
+        self.git('add', '.')
+        self.git('commit', '-m', 'Révision Á 日')
+        for env in environments:
+            with self.subTest(locale=env.get('LC_ALL', 'native')):
+                output, errors = self.run_in(env, 'inject', '--project', str(self.root))
+                self.assertIn('Révision Á 日', output, errors)
+
+    def test_inspect_reports_a_non_ascii_project_path_under_a_legacy_locale(self):
+        environments = self.legacy_locale_environments()
+        self.root = Path(self.temp.name) / 'projet-é-日'
+        self.root.mkdir()
+        self.init_git()
+        self.write_checkpoint()
+        for env in environments:
+            with self.subTest(locale=env.get('LC_ALL', 'native')):
+                output, _ = self.run_in(env, 'handoff', 'inspect', '--project', str(self.root))
+                self.assertEqual(Path(json.loads(output)['git']['root']).name, 'projet-é-日')
+
+    def test_undecodable_bytes_are_shown_as_escapes(self):
+        # Bytes that are no text in the filesystem encoding arrive as lone surrogates.
+        text = inject.render(['name-\udcff.txt'], 5, 'text')
+        self.assertEqual(text, 'name-\\udcff.txt')
+        text.encode('utf-8')  # What inject.main writes.
+        steps = json.loads(inject.render(['name-\udcff.txt'], 5, 'antigravity'))
+        self.assertEqual(steps['injectSteps'][0]['systemMessage']['systemMessage'], 'name-\\udcff.txt')
+
+    def test_a_file_name_that_is_not_utf8_does_not_drop_the_context(self):
+        if os.name == 'nt' or sys.platform == 'darwin':
+            self.skipTest('this filesystem does not accept such a name')
+        self.write_checkpoint()
+        with open(os.path.join(os.fsencode(str(self.root)), b'bad-\xff.txt'), 'wb') as stream:
+            stream.write(b'x')
+        output, errors = self.run_in(dict(os.environ, PYTHONUTF8='1'), 'inject', '--project', str(self.root))
+        self.assertIn('bad-\\udcff.txt', output, errors)
+
     def test_a_wrongly_typed_config_value_falls_back_with_a_warning(self):
         path = self.write_checkpoint()
         os.utime(path, (time.time() - 600, time.time() - 600))
