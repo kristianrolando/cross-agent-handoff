@@ -314,3 +314,26 @@ save can look earlier than the deliverable and the W1 check (`a < s <= b`) misse
   together), so no save could fall between them. That is agent behavior, not an ordering error.
 - Scores, raw logs and Experiment B were not changed. The skill and the routing block were not
   changed on the basis of this re-scoring.
+
+## Raw logs no longer present (2026-12-08)
+
+Checked 2026-12-08T15:09:04+07:00. The raw logs and fixtures of both experiments were kept only in temporary session scratch folders
+(see "What is kept"). They were looked for after PR #4 was merged and were not found.
+
+| What | Result |
+| --- | --- |
+| Experiment A and smoke scratch folder (`evidence-gap`) | Missing, together with its whole session folder |
+| Experiment B scratch folder (`evidence-gap-b`) | Not found |
+| Search by folder name and raw-log file name (`t??.raw.jsonl`, `t??.watch.jsonl`, `s0?.raw.jsonl`) in the system temporary folders, the desktop app's scratch workspaces and the maintainer's plugin folder | No match |
+| Per-fixture project folders that Claude Code keeps under `~/.claude/projects` | Folders present, no files in them |
+
+- **Not searched:** backups and the rest of the disk. A copy could exist there.
+- **Cause not verified.** The logs were last used on 2026-12-06 (the re-score above) and the
+  machine restarted on 2026-12-08 at 10:00; clearing of temporary files is the likely explanation.
+- **Consequence.** Unless a copy turns up, neither experiment can be scored again from raw logs,
+  and the hand reading of the 16 Experiment B checkpoints (`review-b.jsonl`) can no longer be
+  checked against the checkpoints themselves. The 2026-12-06 re-score of A cannot be repeated.
+- **What remains in this repository:** `scores.jsonl`, the reduced `transcripts.jsonl` (results
+  cut short), `review-b.jsonl`, the kit and this record. No recorded score or reading changed.
+- **For a later kit:** copy the raw watcher logs and the final checkpoints to a durable folder
+  outside the repository before the session ends.

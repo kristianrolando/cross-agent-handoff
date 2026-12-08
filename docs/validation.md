@@ -471,3 +471,15 @@ current routing block against none, project skill installed in both arms.
   false usage-limit stop after t17 fixed before t18.
 - Not covered: other models, a work prompt on Codex, Codex without the skill installed, real
   projects. The skill and block were not changed from these results.
+
+## Evidence-gap record merged (2026-12-08)
+
+- [PR #4](https://github.com/kristianrolando/cross-agent-handoff/pull/4) was merged at the
+  maintainer's request as merge commit `9bc8d0b` (head `2945b18`, 18 of 18 checks passed on the
+  pull request). The Codex review thread (P2, watcher order) was resolved first; Codex had reviewed
+  `60a0117`, not the fix commit.
+- [Package checks on main](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/48016802340)
+  passed, 9 of 9 jobs. The branch `docs/evidence-gap-trial` was then deleted locally and on origin;
+  all its commits are in main.
+- The raw logs of Experiments A and B were not found afterwards, so the trial can no longer be
+  scored again from them ([details](evidence/live-trial-2026-12-05-evidence-gap.md#raw-logs-no-longer-present-2026-12-08)).
