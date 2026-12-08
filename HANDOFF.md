@@ -4,7 +4,7 @@
 - task_status: in_progress
 - handoff: ready
 - writer: none
-- updated_at: 2026-12-08T21:52:45+07:00
+- updated_at: 2026-12-08T22:00:28+07:00
 
 ## Project
 Cross-Agent Handoff: portable sequential project continuity and a Claude Code plugin wrapper.
@@ -25,7 +25,7 @@ Maintain the skill. Checkpoint format is unchanged. Talk to the maintainer in In
 Done 2026-12-08: PR #4 merged (9bc8d0b), Codex P2 thread resolved, Package checks on main 9/9 (run 48016802340), branch docs/evidence-gap-trial deleted locally and on origin.
 Raw logs of Experiments A and B: NOT FOUND (checked 2026-12-08, temporary folders only; backups not searched). Re-scoring from raw logs is not possible unless a copy turns up; scores, reduced transcripts, review-b.jsonl and the kit remain. Details: trial record, last section.
 PR #5 merged 2026-12-08 on approval (8c8d870): Codex P2 resolved, Package checks on main 9/9 (run 48036827034), its branch deleted. No probe trial has run.
-Git decoding fix, branch fix/git-output-decoding, NOT merged: tests first (e374626, all 9 hosted jobs failed, run 48085957870; Windows confirmed affected), then the fix in snapshot.py, handoff.py, inject.py. It also covers a Linux non-UTF-8 file name dropping all resume context. Not released. Known limit, left alone: macOS NFD names are still reported as changed.
+Git decoding fix, branch fix/git-output-decoding, NOT merged: tests first (e374626, all 9 hosted jobs failed, run 48085957870; Windows confirmed affected), then the fix in snapshot.py, handoff.py, inject.py. It also covers a Linux non-UTF-8 file name dropping all resume context. PR #6; its Codex P2 (commit subjects under a legacy Git encoding) fixed. Auto-fix on (maintainer, 2026-12-08). Not released. Known limit, left alone: macOS NFD names are still reported as changed.
 Plans:
 - docs/roadmap/plan-blocked-process-probe.md (NOT implemented): yes, one skill sentence plus compaction, gated on a 32-run Codex trial.
 - docs/roadmap/plan-shared-git-module.md: shared module not built (F16 closed, F35 tidiness); decoding fix implemented, see its Outcome.
@@ -55,7 +55,7 @@ Writers / operations: none running (no trial runner or fake render job alive, 20
 Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words, so the next addition needs compaction; the fake-render and parallel-run fixture faults are fixed in the 2026-12-05 kit (not in the v0.2.2 kit); Claude Code keeps large tool outputs and a project folder under ~/.claude/projects for each trial fixture despite --no-session-persistence.
 
 ## Evidence
-- 2026-12-08: decoding fix, 115 tests OK locally on Python 3.9.6 and 3.15.2 (one Linux-only skip), `git diff --check` clean; hosted result on the PR. PR #5 (docs): 110 tests OK.
+- 2026-12-08: decoding fix, 116 tests OK locally on Python 3.9.6 and 3.15.2 (one Linux-only skip), `git diff --check` clean; hosted result on the PR. PR #5 (docs): 110 tests OK.
 - 2026-12-06: 110 tests OK, diff check and privacy scan clean (final PR #4 comment); Experiment A re-scored from raw logs, W1 unchanged.
 - 2026-12-05: v0.3.2 release checks (Package checks 9/9 on main and tag, publish run 47492881517, Latest, notes match), 106 tests on the PR #1 branch, Antigravity CLI 1.5.24 `systemMessage` probes, Python 3.15.2 runner builds: details in docs/validation.md.
 - 2026-12-04: PR #26 (`@AGENTS.md` import, nested AGENTS.md fix 22e25f3, Codex review P2 reproduced on Claude Code 2.1.319) and the pointer/import trial (8/8 both arms on size, clock 8/8 vs 7/8, facts 8/8): docs/validation.md and docs/evidence/live-trial-2026-12-04-claude-md.md.
@@ -66,7 +66,7 @@ Noted, not acted on (2026-12-04): SKILL.md is at 1,597 of the tested 1,600 words
 - Hook facts: official pages fetched 2026-11-08, links in docs/roadmap/v0.2.0-audit.md.
 
 ## Next
-The PR from fix/git-output-decoding waits for the maintainer: read CI and review comments on its latest head, do not merge without approval. Then they decide: (1) the blocked-probe plan and its trial quota, (2) the routing block in their other project, (3) whether to release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
+PR #6 waits for the maintainer: read CI and review comments on its latest head, do not merge without approval. Then they decide: (1) the blocked-probe plan and its trial quota, (2) the routing block in their other project, (3) whether to release. Never move the v0.1.0 to v0.3.2 tags (one exception: docs/releasing.md).
 
 ## Recent outcomes
 - 2026-12-08, Claude Code: merged PR #4 and PR #5 on request, recorded the missing raw logs, wrote two plans, fixed the Git decoding bug on a branch.

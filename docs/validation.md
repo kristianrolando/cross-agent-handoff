@@ -496,4 +496,7 @@ current routing block against none, project skill installed in both arms.
   its three locales. Hosted results for the fixed commit are on the pull request.
 - Checked and not fixed: a name stored decomposed (NFD) is still reported on macOS, the same with
   the code of main before this change.
+- Review finding (Codex P2 on PR #6): with a legacy `i18n.logOutputEncoding` or
+  `i18n.commitEncoding`, subjects still printed as escapes. Reproduced; the new test failed for both
+  settings, then `git log` was asked for UTF-8. 116 tests pass locally on the same two Pythons.
 - Not covered: a real Windows machine with a non-Western code page, and a non-UTF-8 Linux locale.

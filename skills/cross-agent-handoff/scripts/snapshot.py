@@ -99,7 +99,7 @@ def load_config(root):
     return config
 
 
-def git(root, *args, timeout=5):
+def git(root, *args, timeout=5, encoding=None):
     # Hooks run in the background: never take .git/index.lock for an optional index refresh
     # (status) or a stat-only refresh (diff), which would make a concurrent `git add` or
     # `git commit` by the user or agent fail.
@@ -117,7 +117,14 @@ def git(root, *args, timeout=5):
     # names compare equal; bytes that are no text there survive as surrogates.
     if result.returncode != 0:
         return None
-    return result.stdout.decode(sys.getfilesystemencoding(), 'surrogateescape')
+    return result.stdout.decode(encoding or sys.getfilesystemencoding(), 'surrogateescape')
+
+
+def log_subjects(root, *args):
+    # Messages are not paths: Git re-encodes them to i18n.logOutputEncoding (default:
+    # i18n.commitEncoding), so ask for UTF-8 and decode that.
+    output = git(root, 'log', '--encoding=UTF-8', '--format=%h %s', '-n', '20', *args, encoding='utf-8')
+    return (output or '').splitlines()
 
 
 def git_state(root):
@@ -249,9 +256,9 @@ def commits_after(root, checkpoint, reference, clean):
     if name in clean:  # Committed and unchanged: count commits after the last one touching it.
         last = (git(root, 'log', '-1', '--format=%H', '--', name) or '').strip()
         if last:
-            return (git(root, 'log', '--format=%h %s', '-n', '20', last + '..HEAD') or '').splitlines()
+            return log_subjects(root, last + '..HEAD')
     since = datetime.fromtimestamp(reference + TOLERANCE, timezone.utc).isoformat()
-    return (git(root, 'log', '--since=' + since, '--format=%h %s', '-n', '20') or '').splitlines()
+    return log_subjects(root, '--since=' + since)
 
 
 def read_event(raw):

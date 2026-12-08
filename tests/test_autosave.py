@@ -358,6 +358,27 @@ class AutosaveTests(unittest.TestCase):
                 output, errors = self.run_in(env, 'inject', '--project', str(self.root))
                 self.assertIn('Révision Á 日', output, errors)
 
+    def test_commit_subjects_survive_a_legacy_git_encoding(self):
+        # Git re-encodes log messages to these settings, whatever the locale or file names use.
+        self.init_git()
+        self.write_checkpoint()
+        self.git('add', '.')
+        self.git('commit', '-m', 'Checkpoint')
+        (self.root / 'edit.py').write_text('later')
+        self.git('add', '.')
+        message = Path(self.temp.name) / 'message.txt'
+        message.write_bytes('Révision Á'.encode('utf-8'))
+        self.git('commit', '-F', str(message))
+        message.write_bytes('Détail Á'.encode('latin-1'))
+        self.git('-c', 'i18n.commitEncoding=ISO-8859-1', 'commit', '--allow-empty', '-F', str(message))
+        for key in ('i18n.logOutputEncoding', 'i18n.commitEncoding'):
+            with self.subTest(setting=key):
+                self.git('config', key, 'ISO-8859-1')
+                output, errors = self.run_in(dict(os.environ), 'inject', '--project', str(self.root))
+                self.assertIn('Révision Á', output, errors)
+                self.assertIn('Détail Á', output, errors)
+                self.git('config', '--unset', key)
+
     def test_inspect_reports_a_non_ascii_project_path_under_a_legacy_locale(self):
         environments = self.legacy_locale_environments()
         self.root = Path(self.temp.name) / 'projet-é-日'

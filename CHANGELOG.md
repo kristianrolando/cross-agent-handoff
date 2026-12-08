@@ -12,6 +12,8 @@ Fixed:
   macOS, print no resume context; `handoff.py inspect` could garble the Git root or fail.
 - A file name that is not valid UTF-8 (possible on Linux) no longer drops the whole resume
   context; the bytes are shown as `\udcxx` escapes.
+- Commit subjects are read as UTF-8, so a repository that sets `i18n.logOutputEncoding` or
+  `i18n.commitEncoding` to a legacy encoding no longer shows them garbled.
 
 Known limit, unchanged: on macOS a name stored in decomposed Unicode form is still reported as
 changed, because Git lists it in composed form.
