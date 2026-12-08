@@ -28,8 +28,9 @@ WIDTH = 300  # Characters per printed line; the checkpoint keeps the full text.
 # written as a list item or in bold, as agents often do.
 OPERATIONS = re.compile(r'^(?:[-*+]\s+)?(?:\*\*)?(?:Writers ?/ ?operations|Running renders|Renders)(?:\*\*)?\s*:', re.I)
 ITEM = re.compile(r'^(\s*)[-*+]\s+\S')
-# C0 and C1 controls except tab, plus Unicode line and paragraph separators.
-CONTROL = re.compile('[\x00-\x08\x0a-\x1f\x7f-\x9f  ]')
+# C0 and C1 controls except tab, Unicode line and paragraph separators, and the surrogates that
+# stand for undecodable bytes in names (they cannot be encoded as UTF-8).
+CONTROL = re.compile('[\x00-\x08\x0a-\x1f\x7f-\x9f\ud800-\udfff  ]')
 ESCAPES = {'\n': '\\n', '\r': '\\r'}
 
 
@@ -143,7 +144,7 @@ def build(root, checkpoint, config):
 
 
 def escape(line):
-    """Show control characters from project text (file names, commits) as escapes."""
+    """Show control characters and undecodable bytes from project text (names, commits) as escapes."""
     return CONTROL.sub(lambda match: ESCAPES.get(match.group(), '\\u{:04x}'.format(ord(match.group()))), line)
 
 

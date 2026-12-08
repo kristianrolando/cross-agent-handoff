@@ -3,6 +3,21 @@
 Versions follow the Claude plugin manifest and the skill's `VERSION` file. Release notes with
 install commands live in [docs/releases/](docs/releases/).
 
+## Unreleased
+
+Fixed:
+- Git output is decoded the way file names are, not with the locale's encoding. On Windows with an
+  ANSI code page, and under a non-UTF-8 locale, `inject.py` could report committed, unchanged
+  non-ASCII files as changed, garble non-ASCII commit subjects or, in a forced EUC-KR locale on
+  macOS, print no resume context; `handoff.py inspect` could garble the Git root or fail.
+- A file name that is not valid UTF-8 (possible on Linux) no longer drops the whole resume
+  context; the bytes are shown as `\udcxx` escapes.
+- Commit subjects are read as UTF-8, so a repository that sets `i18n.logOutputEncoding` or
+  `i18n.commitEncoding` to a legacy encoding no longer shows them garbled.
+
+Known limit, unchanged: on macOS a name stored in decomposed Unicode form is still reported as
+changed, because Git lists it in composed form.
+
 ## 0.3.2 (2026-12-05)
 
 Claude Code routing through a `CLAUDE.md` import, a writer check in the changed-files warning,

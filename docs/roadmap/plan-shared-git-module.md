@@ -1,6 +1,17 @@
 # Plan: shared Git module (F35, F16)
 
-Status: proposal, written 2026-12-08 against main `9bc8d0b`. Nothing here is implemented.
+Status: the decoding fix was implemented on 2026-12-08 after the maintainer's approval; the shared
+module was not built. The sections below are the proposal as written against main `9bc8d0b`, except
+"Outcome".
+
+## Outcome
+
+- Windows is affected: the new tests failed there before the fix on Python 3.9, 3.14 and 3.15
+  ([run](https://github.com/kristianrolando/cross-agent-handoff/actions/runs/48085957870)).
+- Also found by that run: on Linux, one file name that is not valid UTF-8 dropped the whole resume
+  context. It is fixed too.
+- Change from the proposal: the surrogates are escaped in `inject.escape`, not by changing the
+  encoding in `inject.main`, so both output formats stay valid text.
 
 ## Do the findings still hold?
 
