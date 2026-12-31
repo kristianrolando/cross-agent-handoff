@@ -11,6 +11,7 @@ Append the following small block to AGENTS.md after checking for an existing equ
 ```markdown
 <!-- cross-agent-handoff:start -->
 ## Cross-agent continuity
+
 Before substantial work, read HANDOFF.md and check it against actual files and changes.
 Keep one writer per overlapping file or output; preserve unfamiliar changes. Before marking
 ready, check other writers and running jobs.

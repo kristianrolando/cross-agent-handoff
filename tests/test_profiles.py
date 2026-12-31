@@ -44,7 +44,7 @@ class ProfileTests(unittest.TestCase):
             text = (PROFILES / (name + '.md')).read_text()
             self.assertEqual(text.splitlines()[0], '## Profile: ' + name)
             self.assertLessEqual(len(text.split()), PROFILE_BUDGET, name)
-            for line in text.splitlines()[1:]:
+            for line in filter(None, text.splitlines()[1:]):
                 self.assertIn('REPLACE with', line)
 
     def test_init_with_profiles_extends_the_base_template(self):
@@ -83,7 +83,7 @@ class ProfileTests(unittest.TestCase):
     def test_listed_profile_without_section_warns(self):
         self.helper('init', '--profile', 'game')
         text = fill(self.target.read_text())
-        text = re.sub(r'## Profile: game\n(?:.+\n)+\n', '', text)
+        text = re.sub(r'## Profile: game\n.*?(?=\n## |\Z)', '', text, flags=re.S)
         self.target.write_text(text)
         warnings = json.loads(self.helper('check', expected=1).stdout)['warnings']
         self.assertIn('no "## Profile: game" section', warnings[0])

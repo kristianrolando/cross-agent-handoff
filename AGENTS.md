@@ -6,6 +6,7 @@ Contributor entrypoint: CONTRIBUTING.md. Current task: HANDOFF.md. Claude Code i
 
 <!-- cross-agent-handoff:start -->
 ## Cross-agent continuity
+
 Before substantial work, read HANDOFF.md and check it against actual files and changes.
 Keep one writer per overlapping file or output; preserve unfamiliar changes. Before marking
 ready, check other writers and running jobs.

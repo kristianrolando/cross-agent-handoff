@@ -1,4 +1,5 @@
 ## Profile: video
+
 Output spec: REPLACE with resolution, fps, codec and container, audio, duration and target platform.
 Sources: REPLACE with source footage folders. Originals are read-only: never overwrite or re-encode them in place.
 Edit order: REPLACE with the clip order, or the path to the EDL, timeline or script that owns it.
