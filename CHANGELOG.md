@@ -3,6 +3,13 @@
 Versions follow the Claude plugin manifest and the skill's `VERSION` file. Release notes with
 install commands live in [docs/releases/](docs/releases/).
 
+## Unreleased
+
+Fixed:
+- A partial final line in the readable switch log no longer swallows the next lock
+  acquisition record. Preserve earlier bytes and keep append-only behavior when read
+  access is unavailable.
+
 ## 0.3.3 (2027-01-01)
 
 A routing block that names the valid `task_status` values and asks before taking over another

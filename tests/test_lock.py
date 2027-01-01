@@ -1,5 +1,7 @@
 """Advisory lock and switch-log scenarios; agent names are labels, not running hosts."""
 from datetime import datetime, timedelta, timezone
+import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -7,17 +9,22 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'skills' / 'cross-agent-handoff' / 'scripts'
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from test_handoff import checkpoint  # noqa: E402
 
+spec = importlib.util.spec_from_file_location('fixture_lock', SCRIPTS / 'lock.py')
+lock_module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lock_module)
+
 
 class LockTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
-        self.root = Path(self.temp.name) / 'motion project'
+        self.root = (Path(self.temp.name) / 'motion project').resolve()
         self.root.mkdir()
         (self.root / 'HANDOFF.md').write_text(checkpoint())
         self.lock_file = self.root / '.handoff' / 'lock.json'
@@ -57,6 +64,135 @@ class LockTests(unittest.TestCase):
         self.assertEqual(entries[1]['reason_source'], 'reported')
         self.assertEqual(len(entries[1]['checkpoint_sha256']), 64)
         self.assertIn('lock.json', (self.root / '.handoff' / '.gitignore').read_text())
+
+    def test_log_append_preserves_empty_and_complete_line_bytes(self):
+        self.log_file.parent.mkdir()
+        self.log_file.write_bytes(b'')
+        first = self.lock('acquire', '--agent', 'claude')['log']
+        first_bytes = (json.dumps(first) + os.linesep).encode('utf-8')
+        self.assertEqual(self.log_file.read_bytes(), first_bytes)
+        self.lock('release', '--agent', 'claude')
+        second = self.lock('acquire', '--agent', 'codex')['log']
+        self.assertEqual(second['from'], 'claude')
+        self.assertEqual(self.log_file.read_bytes(),
+                         first_bytes + (json.dumps(second) + os.linesep).encode('utf-8'))
+
+    def test_missing_final_newline_does_not_glue_two_records(self):
+        self.lock('acquire', '--agent', 'claude')
+        self.lock('release', '--agent', 'claude')
+        # Complete JSON record, but interrupted before its line terminator.
+        previous = self.log_file.read_bytes().rstrip(b'\r\n')
+        self.log_file.write_bytes(previous)
+        second = self.lock('acquire', '--agent', 'codex')['log']
+        self.assertEqual(second['from'], 'claude')
+        self.assertEqual(self.log_file.read_bytes(),
+                         previous + os.linesep.encode() + (json.dumps(second) + os.linesep).encode())
+        self.lock('release', '--agent', 'codex')
+        self.assertEqual(self.lock('acquire', '--agent', 'cursor')['log']['from'], 'codex')
+        self.assertEqual([entry['to'] for entry in self.log()], ['claude', 'codex', 'cursor'])
+
+    def test_partial_tail_keeps_existing_bytes_and_next_record_readable(self):
+        self.lock('acquire', '--agent', 'claude')
+        self.lock('release', '--agent', 'claude')
+        # An interrupted append left invalid JSON, which last_writer already skips.
+        previous = self.log_file.read_bytes() + b'{"to": "interrupted'
+        self.log_file.write_bytes(previous)
+        second = self.lock('acquire', '--agent', 'codex')['log']
+        self.assertEqual(second['from'], 'claude')
+        self.assertEqual(self.log_file.read_bytes(),
+                         previous + os.linesep.encode() + (json.dumps(second) + os.linesep).encode())
+        self.lock('release', '--agent', 'codex')
+        self.assertEqual(self.lock('acquire', '--agent', 'cursor')['log']['from'], 'codex')
+        lines = self.log_file.read_bytes().splitlines()
+        self.assertEqual(lines[1], b'{"to": "interrupted')
+        self.assertEqual(json.loads(lines[2])['to'], 'codex')
+
+    def test_existing_cr_without_lf_is_completed_without_rewriting(self):
+        self.lock('acquire', '--agent', 'claude')
+        self.lock('release', '--agent', 'claude')
+        previous = self.log_file.read_bytes().rstrip(b'\r\n') + b'\r'
+        self.log_file.write_bytes(previous)
+        second = self.lock('acquire', '--agent', 'codex')['log']
+        self.assertEqual(self.log_file.read_bytes(),
+                         previous + b'\n' + (json.dumps(second) + os.linesep).encode())
+        self.assertEqual([entry['to'] for entry in self.log()], ['claude', 'codex'])
+
+    def test_unreadable_log_keeps_baseline_acquire_and_force_release_behavior(self):
+        self.lock('acquire', '--agent', 'claude')
+        self.lock('release', '--agent', 'claude')
+        previous = self.log_file.read_bytes()
+        original_open = open
+        original_read_text = Path.read_text
+
+        def write_only_open(path, mode='r', *args, **kwargs):
+            if Path(path) == self.log_file and ('r' in mode or '+' in mode):
+                raise PermissionError('synthetic read denial')
+            return original_open(path, mode, *args, **kwargs)
+
+        def write_only_read_text(path, *args, **kwargs):
+            if path == self.log_file:
+                raise PermissionError('synthetic read denial')
+            return original_read_text(path, *args, **kwargs)
+
+        with mock.patch.object(lock_module, 'open', side_effect=write_only_open, create=True), \
+                mock.patch.object(Path, 'read_text', write_only_read_text):
+            acquired = lock_module.run(['acquire', '--project', str(self.root), '--agent', 'codex'])
+            # Baseline cannot read the previous writer, but acquisition and append still succeed.
+            self.assertEqual(acquired['result'], 'acquired')
+            self.assertIsNone(acquired['log']['from'])
+            self.assertEqual(json.loads(self.lock_file.read_text())['agent'], 'codex')
+            released = lock_module.run(['force-release', '--project', str(self.root), '--yes'])
+            self.assertEqual(released['result'], 'released')
+            self.assertFalse(self.lock_file.exists())
+
+        lines = self.log_file.read_bytes().splitlines()
+        self.assertEqual(self.log_file.read_bytes()[:len(previous)], previous)
+        self.assertEqual(json.loads(lines[1]), acquired['log'])
+        self.assertEqual(json.loads(lines[2])['reason'], 'force-release')
+        self.assertEqual(len(lines), 3)
+
+    def test_unreadable_partial_tail_preserves_baseline_append_bytes(self):
+        self.log_file.parent.mkdir()
+        previous = b'{"to": "interrupted'
+        self.log_file.write_bytes(previous)
+        original_open = open
+
+        def write_only_open(path, mode='r', *args, **kwargs):
+            if Path(path) == self.log_file and ('r' in mode or '+' in mode):
+                raise PermissionError('synthetic read denial')
+            return original_open(path, mode, *args, **kwargs)
+
+        entry = {'to': 'codex'}
+        with mock.patch.object(lock_module, 'open', side_effect=write_only_open, create=True):
+            lock_module.append_log(self.root, entry)
+        # Without reading the tail, preserve the original append behavior rather than
+        # inventing a separator that would change all healthy write-only logs.
+        self.assertEqual(self.log_file.read_bytes(),
+                         previous + (json.dumps(entry) + os.linesep).encode())
+
+    def test_append_write_failure_propagates_without_retry(self):
+        writer = mock.MagicMock()
+        writer.__enter__.return_value = writer
+        writer.write.side_effect = OSError('synthetic write failure')
+        writer.tell.return_value = 0
+
+        def synthetic_open(path, mode='r', *args, **kwargs):
+            if 'a' in mode:
+                return writer
+            return io.BytesIO()
+
+        with mock.patch.object(lock_module, 'open', side_effect=synthetic_open, create=True):
+            with self.assertRaisesRegex(OSError, 'synthetic write failure'):
+                lock_module.append_log(self.root, {'to': 'codex'})
+        writer.write.assert_called_once()
+
+    def test_log_append_failure_is_not_reported_as_success(self):
+        self.log_file.mkdir(parents=True)
+        result = self.lock('acquire', '--agent', 'claude', expected=1)
+        self.assertEqual(result.stdout, '')
+        self.assertTrue(self.log_file.is_dir())
+        # Preserve acquisition-before-logging behavior: no rollback or silent success.
+        self.assertEqual(json.loads(self.lock_file.read_text())['agent'], 'claude')
 
     def test_fresh_lock_blocks_silent_resume(self):
         self.lock('acquire', '--agent', 'claude', '--alias', 'claude-A')

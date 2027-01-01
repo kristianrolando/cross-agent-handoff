@@ -39,5 +39,9 @@ The heartbeat is refreshed when an opt-in Stop or PreCompact hook snapshot runs 
 same host as the lock ([hooks.md](hooks.md)). Without hooks it is refreshed only by
 re-running acquire, so a live session can look stale. That is one reason stale locks still
 need confirmation. The switch log is a short audit trail, not a resume source: read the
-checkpoint first. Rolling copies of past checkpoints are deferred to v0.3.0; the helper's
+checkpoint first. If an interrupted append leaves a partial final line in a readable log,
+the next append starts a fresh line without rewriting prior bytes; malformed records remain
+in the audit trail. If the log cannot be read, it is appended as before without checking the
+line boundary. This is not a durability guarantee or synchronization between writers.
+Rolling copies of past checkpoints are deferred to v0.3.0; the helper's
 `HANDOFF.md.previous` and Git history remain the history.

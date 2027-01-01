@@ -100,8 +100,24 @@ def ensure_ignored(root):
 
 
 def append_log(root, entry):
-    with open(paths(root)[1], 'a', encoding='utf-8') as stream:
-        stream.write(json.dumps(entry) + '\n')
+    path = paths(root)[1]
+    newline = os.linesep.encode('utf-8')
+    with open(path, 'ab') as stream:
+        # Keep a prior interrupted append intact, but never glue a new record to its tail
+        # when the existing log can be read. Writing alone was sufficient before this check.
+        separator = b''
+        try:
+            with open(path, 'rb') as previous:
+                previous.seek(0, os.SEEK_END)
+                if previous.tell():
+                    previous.seek(-1, os.SEEK_END)
+                    tail = previous.read(1)
+                    if tail and tail != b'\n':
+                        separator = b'\n' if tail == b'\r' else newline
+        except OSError:
+            # Preserve the old write-only append contract; do not catch write failures.
+            separator = b''
+        stream.write(separator + json.dumps(entry).encode('utf-8') + newline)
 
 
 def last_writer(root):
