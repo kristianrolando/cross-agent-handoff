@@ -43,9 +43,15 @@ For workflow changes, update the affected documentation and meaningful checks to
 ## Check the change
 
 ```sh
+npm ci
+npm run lint:md
 python3 -m unittest discover -s tests -v
 git diff --check
 ```
+
+Install the recommended `markdownlint` VS Code extension to use the same
+`.markdownlint.jsonc` profile while editing. Run `npm run lint:md:fix` only when
+you want to apply the lint tool's supported fixes, then review the resulting diff.
 
 Use `python` where appropriate. The suite uses the standard library; no vendor credential or model call is required. If touching Claude packaging and Claude CLI is installed, also run:
 

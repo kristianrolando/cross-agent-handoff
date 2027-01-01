@@ -1,0 +1,16 @@
+{
+  // VS Code document-writer profile: enforce document structure and formatting
+  // while allowing rich README HTML and long prose/command lines.
+  "default": true,
+  "MD004": {
+    "style": "consistent"
+  },
+  "MD013": false,
+  "MD024": {
+    "siblings_only": true
+  },
+  "MD025": false,
+  "MD033": false,
+  "MD036": false,
+  "MD041": false
+}

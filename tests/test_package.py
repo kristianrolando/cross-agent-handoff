@@ -25,6 +25,8 @@ class PackageTests(unittest.TestCase):
 
     def test_relative_markdown_links(self):
         for path in ROOT.rglob('*.md'):
+            if 'node_modules' in path.parts:
+                continue
             text = re.sub(r'```.*?```', '', path.read_text(), flags=re.S)
             for link in re.findall(r'\]\(([^)]+)\)', text):
                 if '://' not in link and not link.startswith('#'):

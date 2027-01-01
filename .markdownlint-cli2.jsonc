@@ -1,0 +1,13 @@
+{
+  "globs": [
+    "**/*.md",
+    "#node_modules"
+  ],
+  "ignores": [
+    "AGENTS.md",
+    "docs/evidence/real-use-2026-12-31/block-*.md",
+    "HANDOFF.md",
+    "node_modules/**",
+    "skills/**/*.md"
+  ]
+}

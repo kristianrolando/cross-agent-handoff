@@ -4,9 +4,10 @@ The GitHub Actions workflow at `.github/workflows/ci.yml` runs on pushes, pull r
 
 ## Matrix
 
-Six jobs: `ubuntu-latest`, `macos-latest` and `windows-latest`, each with Python 3.9 (the
-minimum helper version, and the macOS system Python) and Python 3.14 (newest stable). On
-macOS arm64 and Windows x64, `setup-python` resolves 3.9 to 3.9.13, the last 3.9 build it
+One Markdown job plus the Python matrix: `ubuntu-latest`, `macos-latest` and
+`windows-latest`, each with Python 3.9 (the minimum helper version) and the two
+newest stable releases. On macOS arm64 and Windows x64, `setup-python` resolves
+3.9 to 3.9.13, the last 3.9 build it
 publishes for those platforms. The Linux 3.9 job runs on `ubuntu-24.04`, because `ubuntu-latest` moved to Ubuntu 26.04, for which no 3.9 build is published. The matrix was widened from four jobs for v0.2.0 so every new
 script runs on the minimum and newest Python on each operating system.
 
@@ -16,13 +17,26 @@ All four jobs of the original matrix passed in the [first hosted run](https://gi
 
 The whitespace step compares the committed tree against Git's empty tree, because a plain `git diff --check` has nothing to compare on a fresh checkout. The suite checks checkpoint mechanics, optional metadata, snapshots and resume context (including an abrupt-stop scenario), hook configuration merge/removal, the installer and doctor, the advisory lock and switch log, profile sections and size budgets, version consistency, failure injection, dirty Git inventory, portability constraints, metadata, local Markdown file links, example checkpoint structure, plugin path references, and license inclusion. The Git fixture uses a temporary repository and local identity only. Symlink checks are skipped explicitly if the OS does not permit symlink creation; traversal checks still run.
 
-No package installation, vendor API key, subscription, model call or application deployment is required. The action runners download/select Python as needed. The action versions follow the official actions/checkout and actions/setup-python documentation checked during this update.
+The Python protocol suite requires no package installation, vendor API key,
+subscription, model call or application deployment. The action runners
+download/select Python as needed. The action versions follow the official
+actions/checkout and actions/setup-python documentation checked during this
+update.
+
+Markdown uses a separate `Markdown` job. It installs the exact development
+dependency from `package-lock.json` with `npm ci`, then runs `npm run lint:md`.
+The VS Code extension recommendation reads the same `.markdownlint.jsonc`
+configuration, so editor and CI diagnostics use one profile. CLI linting excludes
+`HANDOFF.md` because agents rewrite the live checkpoint, plus `AGENTS.md` and
+`skills/` while their separate formatting changes remain under review.
 
 CI does not establish model compliance, actual host discovery, remote web link availability, all Markdown anchor validity, every operating system/version, or factual truth inside a checkpoint. Native Claude plugin validation can also be run locally with `claude plugin validate .`; it is not a dependency of the hosted workflow.
 
 ## Local equivalent
 
 ```sh
+npm ci
+npm run lint:md
 python3 -m unittest discover -s tests -v
 git diff --check
 ```

@@ -55,6 +55,7 @@ Title: Cross-Agent Handoff v0.1.0
 Portable sequential handoff across Claude Code, Codex and filesystem-capable agents. Save project context in one compact checkpoint, inspect the actual project on resume, and recover supported facts after interruption without relying on another agent's conversation.
 
 Included:
+
 - Initialize, resume, checkpoint, handoff and recovery procedures.
 - Reusable checkpoint template and optional standard-library Python helper.
 - Claude Code plugin/catalog and direct skill installation for Codex.
